@@ -15,7 +15,21 @@ Coming in December 2026.
 
 ## Code Review
 
-A recorded walkthrough of all three original projects: what each one does, the weaknesses a structured review checklist turns up, and the enhancements planned in response. Coming in November 2026.
+A recorded walkthrough of all three original projects: what each one does, the weaknesses a structured review checklist turns up, and the enhancements planned in response. I recorded it in November 2026 for Milestone One, before any enhancement work began.
+
+<div class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/tAk-HPgGxas" title="CS 499 Milestone One: Code Review" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+[Watch the code review on YouTube](https://youtu.be/tAk-HPgGxas) (29:30)
+
+Jump to a section:
+
+- [0:00 Opening: goal, purpose, and review method](https://youtu.be/tAk-HPgGxas?t=0)
+- [1:41 Software Design and Engineering: CS&nbsp;370 pirate agent](https://youtu.be/tAk-HPgGxas?t=101)
+- [11:07 Algorithms and Data Structures: CS&nbsp;300 course planner](https://youtu.be/tAk-HPgGxas?t=667)
+- [19:23 Databases: CS&nbsp;340 Grazioso Salvare dashboard](https://youtu.be/tAk-HPgGxas?t=1163)
+- [28:28 Closing: summary and next steps](https://youtu.be/tAk-HPgGxas?t=1708)
 
 ## Enhancement One: Software Design and Engineering
 

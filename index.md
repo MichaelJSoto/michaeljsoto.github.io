@@ -35,7 +35,22 @@ Jump to a section:
 
 **Artifact:** Pirate treasure-hunt intelligent agent from CS&nbsp;370, Current and Emerging Trends in Computer Science. A deep Q-learning agent written in Python.
 
-**Planned enhancement:** restructure the notebook into a modular, tested Python package with reproducible training runs, safe model storage, and automated testing.
+**Enhancement:** I rebuilt the single CS&nbsp;370 notebook into a tested, configurable, and secured Python package with its own command-line tool.
+
+- Eight modules with no global state, in place of one notebook that shared a global model and exploration rate
+- Mazes load from files, and a generator builds only solvable ones; every maze and setting is validated before use
+- Early stopping that actually runs (the notebook declared it and never read it), and a saved model whose SHA-256 is checked before every load
+- 140 automated tests run on every push, and pinned dependencies took 19 known security advisories down to 0
+- The same reference run on the same laptop dropped from 384 training games in 179.9 seconds to 296 games in 18.0 seconds, with every route the shortest one
+
+**Code:**
+
+- [Enhanced code on GitHub](https://github.com/MichaelJSoto/pirate-agent) (version 2.1.2)
+- [Original CS&nbsp;370 notebook and SNHU starter files](https://github.com/MichaelJSoto/pirate-agent/tree/main/original)
+- [The seven pull requests that built it](https://github.com/MichaelJSoto/pirate-agent/pulls?q=is%3Apr+is%3Amerged)
+- [Changelog](https://github.com/MichaelJSoto/pirate-agent/blob/main/CHANGELOG.md)
+
+**Narrative:** coming in December 2026.
 
 ## Enhancement Two: Algorithms and Data Structures
 

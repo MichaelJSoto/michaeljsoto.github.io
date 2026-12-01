@@ -54,9 +54,28 @@ Jump to a section:
 
 ## Enhancement Two: Algorithms and Data Structures
 
-**Artifact:** ABCU course planner from CS&nbsp;300, Data Structures and Algorithms: Analysis and Design. A C++ program built on a self-balancing binary search tree.
+**Artifact:** ABCU course planner from CS&nbsp;300, Data Structures and Algorithms: Analysis and Design. A C++ command-line program for academic advisors, built on a self-balancing binary search tree.
 
-**Planned enhancement:** model course prerequisites as a directed graph, detect impossible prerequisite loops, generate a semester plan with a topological sort, and benchmark the data structure choices.
+**Enhancement:** I rebuilt the single 514-line CS&nbsp;300 program into a tested C++ library that models prerequisites as a directed graph, plans a student's semesters, and measures its own data structure choice.
+
+- Seven library modules in place of one file, built with CMake and tested on two compilers: MSVC on Windows, and GCC on Linux with AddressSanitizer and UBSan
+- A three-color depth-first search refuses any catalog with a prerequisite loop and names every course in it, in O(V&nbsp;+&nbsp;E); CS&nbsp;300 loaded such a file and reported success
+- Every course a student must finish first, not only the direct prerequisites, from a memoized search that expands each shared prerequisite once
+- A term-by-term semester plan from Kahn's topological sort and a priority queue, in O(V&nbsp;log&nbsp;V&nbsp;+&nbsp;E), with a lower bound that says when no shorter plan exists; on 216,000 random catalogs it matched the exact best plan in all but 48 and never lost more than one term
+- Benchmarks at 100,000 courses kept the AVL tree on evidence: adding one course took 712.5 nanoseconds against 221,901.7 for a sorted vector, and lookups ran 31% faster than `std::map`
+- Every catalog line is validated as untrusted input, and 83 automated tests run on every push
+
+**Code:**
+
+- [Enhanced code on GitHub](https://github.com/MichaelJSoto/abcu-course-planner) (version 2.4.3)
+- [Original CS&nbsp;300 program and the catalog file SNHU supplied](https://github.com/MichaelJSoto/abcu-course-planner/tree/main/original)
+- [The eight pull requests that built it](https://github.com/MichaelJSoto/abcu-course-planner/pulls?q=is%3Apr+is%3Amerged)
+- [Benchmark results](https://github.com/MichaelJSoto/abcu-course-planner/blob/main/docs/BENCHMARKS.md)
+- [Changelog](https://github.com/MichaelJSoto/abcu-course-planner/blob/main/CHANGELOG.md)
+
+**Narrative:** The planner began as my CS&nbsp;300 Project Two in June 2026: one file that loaded a course catalog into an AVL tree I wrote by hand, listed the courses in order, and showed one course with its direct prerequisites. Its algorithms stopped there. I chose it because CS&nbsp;300 is where Big-O analysis first changed a decision I made, yet I had never measured that decision. My Milestone One code review logged 12 findings against it, and five of them were proven live with small, bad files.
+
+The enhancement states every cost and then checks it. Finding the fewest terms exactly is NP-complete, so the planner pairs a fast greedy plan with a lower bound and reports honestly when the plan may not be the shortest. My biggest lesson was that Big-O predicts the shape of a result, not the winner. A sorted vector beat my tree on three of the four operations, and only insertion, at over 300 times the tree's cost, justified keeping the tree. Comments were checked too. Instructor feedback asked for useful comments, so the last two pull requests put one above every function and test case and then rewrote the thin ones. This work meets Outcomes 3, 4 and 5 and adds evidence for Outcome 2; Outcome 1 is partly met, because no second developer has reviewed the code yet.
 
 ## Enhancement Three: Databases
 

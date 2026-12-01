@@ -50,7 +50,9 @@ Jump to a section:
 - [The seven pull requests that built it](https://github.com/MichaelJSoto/pirate-agent/pulls?q=is%3Apr+is%3Amerged)
 - [Changelog](https://github.com/MichaelJSoto/pirate-agent/blob/main/CHANGELOG.md)
 
-**Narrative:** coming in December 2026.
+**Narrative:** The pirate agent began as my CS&nbsp;370 Project Two in October 2026: one Jupyter notebook in which a deep Q-learning network learns to guide a pirate through an 8 by 8 maze to the treasure from any of its 50 open cells. I chose it because my focus is secure AI software engineering, and this artifact has a neural network at its center. The graded run won from every cell. That score hid a prototype, and my Milestone One code review logged 12 findings against it, two of them bugs in the SNHU starter file.
+
+Refactoring a learning system needs anchors. Before changing any structure, I pinned its behavior with tests, down to the network's exact 8,708 weights, and those tests caught my own mistakes. A starter bug taught a harder lesson. Fixing the broken line was not enough, because the reward function checked for a revisited cell before an invalid move, and only a test of the reward exposed that. I now treat a saved model as code, not data, so a model file must match its SHA-256 before Keras sees it. Two rounds of instructor feedback on comments became the last two pull requests, which gave every function, class, and test a docstring and made a missing one fail the checks. Outcomes&nbsp;2, 4, and 5 are met, and the maze validator and generator add evidence for Outcome&nbsp;3. Collaboration, Outcome&nbsp;1, stays partly met until another developer reviews the code.
 
 ## Enhancement Two: Algorithms and Data Structures
 
@@ -75,7 +77,7 @@ Jump to a section:
 
 **Narrative:** The planner began as my CS&nbsp;300 Project Two in June 2026: one file that loaded a course catalog into an AVL tree I wrote by hand, listed the courses in order, and showed one course with its direct prerequisites. Its algorithms stopped there. I chose it because CS&nbsp;300 is where Big-O analysis first changed a decision I made, yet I had never measured that decision. My Milestone One code review logged 12 findings against it, and five of them were proven live with small, bad files.
 
-The enhancement states every cost and then checks it. Finding the fewest terms exactly is NP-complete, so the planner pairs a fast greedy plan with a lower bound and reports honestly when the plan may not be the shortest. My biggest lesson was that Big-O predicts the shape of a result, not the winner. A sorted vector beat my tree on three of the four operations, and only insertion, at over 300 times the tree's cost, justified keeping the tree. Comments were checked too. Instructor feedback asked for useful comments, so the last two pull requests put one above every function and test case and then rewrote the thin ones. This work meets Outcomes 3, 4 and 5 and adds evidence for Outcome 2; Outcome 1 is partly met, because no second developer has reviewed the code yet.
+The enhancement states every cost and then checks it. Finding the fewest terms exactly is NP-complete, so the planner pairs a fast greedy plan with a lower bound and reports honestly when the plan may not be the shortest. My biggest lesson was that Big-O predicts the shape of a result, not the winner. A sorted vector beat my tree on three of the four operations, and only insertion, at over 300 times the tree's cost, justified keeping the tree. Comments were checked too. Instructor feedback asked for useful comments, so the last two pull requests put one above every function and test case and then rewrote the thin ones. This work meets Outcomes&nbsp;3, 4, and 5 and adds evidence for Outcome&nbsp;2; Outcome&nbsp;1 is partly met, because no second developer has reviewed the code yet.
 
 ## Enhancement Three: Databases
 

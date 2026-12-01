@@ -23,6 +23,31 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+// Links inside running text need more than color to stand out (WCAG 1.4.1).
+section p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+// A visible break before each top-level section, so the self-assessment
+// clearly ends before Code Review; subheadings sit closer to their own text.
+section > h2:not(:first-child) {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+section > h3 {
+  margin-top: 30px;
+}
+
+// Below 960px the theme lets the column run the full width; keep lines readable.
+@media screen and (max-width: 960px) {
+  section {
+    max-width: 36em;
+  }
+}
+
 header nav ul {
   list-style: none;
   padding: 0;

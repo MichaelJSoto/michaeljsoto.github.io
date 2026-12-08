@@ -1,20 +1,32 @@
+{%- comment -%}
+  The page layout for every page of the ePortfolio; Jekyll puts each page's text where {{ content }} is.
+  Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 8, 2026
+  Intent: replace the Minimal theme's layout with one that keyboard and screen reader users can
+  move through: a skip link, a labeled list of section links, and a main landmark.
+  Decision: this file overrides the theme's own layout by having the same name. Comments in this
+  file use Liquid comment tags, which Jekyll removes, so the published HTML carries none of them.
+{%- endcomment -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
+    {%- comment %} Character set, phone-width layout, and the title, description and author search engines show. {% endcomment %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
     <meta name="description" content="{{ page.description | default: site.description }}">
     <meta name="author" content="Michael Soto">
+    {%- comment %} The canonical address, and the stylesheet with the build number added so browsers fetch a new copy after each change. {% endcomment %}
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
   </head>
   <body>
+    {%- comment %} The first thing a keyboard user reaches: a link straight past the header to the content. {% endcomment %}
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="wrapper">
       <header>
         <h1><a href="{{ "/" | relative_url }}">{{ site.title }}</a></h1>
         <p>{{ site.description }}</p>
+        {%- comment %} One link per section of index.md; each anchor is the heading's text in lower case with hyphens. {% endcomment %}
         <nav aria-label="ePortfolio sections">
           <ul>
             <li><a href="{{ "/#professional-self-assessment" | relative_url }}">Professional Self-Assessment</a></li>
@@ -26,6 +38,7 @@
         </nav>
         <p class="view"><a href="{{ site.github.owner_url }}">View My GitHub Profile</a></p>
       </header>
+      {%- comment %} The skip link lands here; the page's own text is inserted inside the section. {% endcomment %}
       <main id="main">
         <section>
           {{ content }}

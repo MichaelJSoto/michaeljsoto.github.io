@@ -1,8 +1,15 @@
 ---
 ---
 
+// Styles added on top of the Minimal theme for the ePortfolio.
+// Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 8, 2026
+// Intent: keep the stock theme, and fix what it lacks for keyboard users and narrow screens.
+// Decision: the two dashes above are empty front matter, which tells Jekyll to compile this
+// file to style.css; the theme's own styles come first so every rule below overrides them.
+
 @import "jekyll-theme-minimal";
 
+// The skip link sits off screen until a keyboard user tabs to it, then appears at the top left.
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -18,6 +25,7 @@
   border: 1px solid #267cb9;
 }
 
+// A visible ring around any link reached by keyboard.
 a:focus-visible {
   outline: 2px solid #267cb9;
   outline-offset: 2px;
@@ -37,6 +45,7 @@ section > h2:not(:first-child) {
   border-top: 1px solid #e5e5e5;
 }
 
+// Subheadings get a little space above them, but no dividing line.
 section > h3 {
   margin-top: 30px;
 }
@@ -48,6 +57,7 @@ section > h3 {
   }
 }
 
+// The section links in the sidebar, as a plain list without bullets.
 header nav ul {
   list-style: none;
   padding: 0;
@@ -58,6 +68,7 @@ header nav li {
   margin: 0 0 6px;
 }
 
+// Each code review video keeps a 16:9 frame with a light border while it loads.
 .video {
   aspect-ratio: 16 / 9;
   margin: 0 0 12px;
@@ -67,6 +78,7 @@ header nav li {
   background: #f8f8f8;
 }
 
+// The embedded player fills its frame exactly.
 .video iframe {
   display: block;
   width: 100%;
@@ -74,6 +86,7 @@ header nav li {
   border: 0;
 }
 
+// A printed page cannot play a video, so the frames are left out.
 @media print {
   .video {
     display: none;

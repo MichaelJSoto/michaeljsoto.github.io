@@ -1,8 +1,18 @@
+# Site settings for Jekyll, which GitHub Pages uses to build the ePortfolio from index.md.
+# Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 8, 2026
+# Intent: one place for the site's name, description, theme and language.
+# Decision: the stock Minimal theme, with its layout and stylesheet overridden in this repository
+# where accessibility needed it, so the site builds on GitHub Pages with no plugins.
+
+# The name and description appear in the page header and the search-result snippet.
 title: Michael Soto
 description: Computer Science ePortfolio, Southern New Hampshire University. Focused on secure AI software engineering.
+# A theme GitHub Pages supports without extra setup.
 theme: jekyll-theme-minimal
+# The page language, read by screen readers and used in the html lang attribute.
 lang: en-US
 
+# Files kept in the repository but not published: the README, and the artifact zips.
 exclude:
   - README.md
   - artifacts/

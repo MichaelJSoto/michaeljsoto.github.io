@@ -11,7 +11,7 @@ I entered the Computer Science program at Southern New Hampshire University in f
 
 My program was online, so I never shared a codebase with a classmate. Collaboration happened in writing instead, starting on the discussion boards. In CS&nbsp;330, a classmate planned to steer a camera with a game controller, and my reply explained why ignoring small stick movements one axis at a time makes diagonal moves feel sticky, and how to fix it. In CS&nbsp;370, another classmate wrote that AlphaGo Zero learned Go without any domain rules, and I quoted the original paper to show it still needed the game's rules. Useful review is specific and checkable.
 
-I treated instructor feedback the way a team treats review comments, and four of my capstone pull requests answer it directly. My 23 merged pull requests record the reason for each change. Contributing guides and pull request templates tell the next developer how to join, and a test fails whenever a function lacks its comment. My tools also help other people decide: the planner says whether a plan is provably the shortest, so an advisor knows how far to trust it, and the dashboard lets shelter staff download a shortlist for trainers. One gap remains. No second developer has reviewed my code yet, and my repositories are ready for the first one.
+I treated instructor feedback the way a team treats review comments, and four of my capstone pull requests answer it directly. My 24 merged pull requests record the reason for each change. Contributing guides and pull request templates tell the next developer how to join, and a test fails whenever a function lacks its comment. My tools also help other people decide: the planner says whether a plan is provably the shortest, so an advisor knows how far to trust it, and the dashboard lets shelter staff download a shortlist for trainers. One gap remains. No second developer has reviewed my code yet, and my repositories are ready for the first one.
 
 ### Outcome&nbsp;2: Communicating With Stakeholders
 
@@ -29,7 +29,7 @@ The capstone made me measure. At 100,000 courses, a sorted vector beat my balanc
 
 My engineering habits took shape in testing. In CS&nbsp;320, I traced every customer requirement for the contact, task, and appointment services to JUnit tests and finished with 71 passing tests and 100 percent coverage on all six production files.
 
-Databases came next. My CS&nbsp;360 app keeps users, daily weights, and a goal weight in SQLite on the phone. In CS&nbsp;465, I built a travel site whose Express API reads MongoDB, and a Postman collection of 14 requests and 33 assertions checks it in one command. Each capstone project runs its tests on every push through GitHub Actions: 140 in Python, 83 in C++ on two compilers, and 252 against a real MongoDB server. I pin behavior with tests before I change it.
+Databases came next. My CS&nbsp;360 app keeps users, daily weights, and a goal weight in SQLite on the phone. In CS&nbsp;465, I built a travel site whose Express API reads MongoDB, and a Postman collection of 14 requests and 33 assertions checks it in one command. Each capstone project runs its tests on every push through GitHub Actions: 140 in Python, 83 in C++ on two compilers, and 254 against a real MongoDB server. I pin behavior with tests before I change it.
 
 ### Outcome&nbsp;5: Security
 
@@ -115,6 +115,25 @@ The enhancement states every cost and then checks it. Finding the fewest terms e
 
 ## Enhancement Three: Databases
 
-**Artifact:** Grazioso Salvare animal shelter dashboard from CS&nbsp;340, Client/Server Development. A Python and MongoDB application.
+**Artifact:** Grazioso Salvare animal shelter dashboard from CS&nbsp;340, Client/Server Development. A Python and MongoDB application that helps a search and rescue dog trainer find candidates among 10,000 Austin Animal Center records.
 
-**Planned enhancement:** harden the database layer with credentials kept out of the code, least-privilege user roles, schema validation, protection against query injection, and indexes measured with query plans.
+**Enhancement:** I rebuilt the CS&nbsp;340 CRUD module and Jupyter notebook into a locked-down MongoDB back end and a standalone Dash dashboard that reads through a read-only account.
+
+- Database logins live only in a file Git ignores, and a test fails if a password or a credentialed connection string reaches a tracked file
+- Three custom roles split the work: the dashboard can only read animals, the writer can change animals and append to an audit log it cannot read, and the owner manages accounts and indexes but cannot read a record
+- An allowlist query builder accepts only known fields, seven comparison operators, and values of the right type, and the server runs with JavaScript turned off; in CS&nbsp;340, one `$where` filter ran for 26.1 seconds and returned all 10,000 records
+- A `$jsonSchema` validator refuses bad records from any client, and an atomic counter gives 120 concurrent creates 120 different record numbers, where CS&nbsp;340 saved 200 records under 32
+- Compound indexes chosen by reading query plans cut each rescue search from 9,999 documents examined to 25, 19, and 32, exactly the dogs returned, with their cost in import time and disk space measured
+- 254 automated tests run against a real MongoDB server, with logins required, on every push
+
+**Code:**
+
+- [Enhanced code on GitHub](https://github.com/MichaelJSoto/grazioso-salvare-dashboard) (version 2.5.3)
+- [Original CS&nbsp;340 files, with the lab password redacted](https://github.com/MichaelJSoto/grazioso-salvare-dashboard/tree/main/original)
+- [The nine pull requests that built it](https://github.com/MichaelJSoto/grazioso-salvare-dashboard/pulls?q=is%3Apr+is%3Amerged)
+- [Measured evidence](https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/main/docs/evidence/README.md)
+- [Changelog](https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/main/CHANGELOG.md)
+
+**Narrative:** The dashboard began as my CS&nbsp;340 Project Two in August 2026: a Python module that wrapped MongoDB in create, read, update, and delete methods, and a Jupyter notebook that pulled every record into the browser to draw a table, a chart, and a map. It worked. I chose it because its database problems were security problems, and security is the part of software engineering I most want to be known for. My Milestone One code review logged 12 findings against it. The lab password sat in the notebook, and the read method passed any filter to the server, including one that runs JavaScript there.
+
+My biggest lesson was that the database must enforce its own rules. In CS&nbsp;340 every check lived in Python, where any other program could skip it. The schema validator proved the point on its first run by refusing one of the 10,000 rows, an outcome recorded seven weeks before the animal was born. Least privilege taught the same lesson from the other side: my setup command passed every test, then failed on its second real run, because the tests always began with an empty database. Measuring was harder than building, so the evidence counts documents examined rather than timings that drift. Instructor feedback asked for comments a stranger can follow, so every file opens with its intent and decision, and a test fails when a function or test lacks a docstring. Outcomes&nbsp;3, 4, and 5 are met, and Outcome&nbsp;2 is met for staff and developers alike. Outcome&nbsp;1 is met for Grazioso's decision about which dogs to train, with one gap: no second developer has reviewed the code yet.

@@ -66,7 +66,7 @@ Code review <a href="{{ "/code-review/#finding-s1" | relative_url }}">finding S1
 
 ## Training
 
-{% include figure.html id="pirate_training_curve" alt="Line chart of the win rate over the last 32 games for seed 1671, rising to 100 percent; every cell wins at game 286 and the routes are polished by game 296." caption="The enhanced package’s reference run. Every cell wins at game 286, and polishing until game 296 makes every route a shortest one. The CS&nbsp;370 notebook needed 384 games on the same maze and seed." %}
+{% include charts/training-curve.html caption="The enhanced package’s reference run. Every cell wins at game 286, and polishing until game 296 makes every route a shortest one. The CS&nbsp;370 notebook needed 384 games on the same maze and seed." %}
 
 ## Evidence
 

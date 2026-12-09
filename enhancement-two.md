@@ -66,7 +66,7 @@ Code review <a href="{{ "/code-review/#finding-a6" | relative_url }}">finding A6
 
 ## Benchmarks
 
-{% include figure.html id="planner_benchmark_structures" alt="Four log-scale line charts of nanoseconds per course for the AVL tree, std::map, std::unordered_map and a sorted vector on catalogs of 1,000 to 100,000 courses. The sorted vector is fastest at listing in order, but adding one course costs it over 200,000 nanoseconds at 100,000 courses, far above the other three." caption="Four data structures on catalogs of 1,000 to 100,000 courses, from BENCHMARKS.md; lower is faster. The sorted vector beat the AVL tree at loading, lookup and listing. Adding one course, where the vector cost over 300 times as much, kept the tree." %}
+{% include charts/benchmark-structures.html caption="The sorted vector beat the AVL tree at loading, lookup and listing. Adding one course, where the vector cost over 300 times as much, kept the tree." %}
 
 ## Evidence
 

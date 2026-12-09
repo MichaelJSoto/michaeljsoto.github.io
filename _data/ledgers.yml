@@ -3,6 +3,7 @@
 # Intent: one row per change a reader can check, with the original's value beside the enhanced one.
 # Decision: every number comes from a document the caption links, at the commit the code zip was
 # built from, so a reader can check each row and the table cannot drift from the repository. The
+# measured rows come first, with their figures in strong type, then the changes in structure. The
 # tables are data, not page text, so all three render the same way through _includes/ledger.html.
 
 enhancement_one:
@@ -10,39 +11,48 @@ enhancement_one:
   after: Version 2.1.3
   caption: 'Times measured on one laptop CPU with the CS&nbsp;370 seed (1671) and maze. Sources: the pirate-agent <a href="https://github.com/MichaelJSoto/pirate-agent/blob/ced653c85bc781df567ecedd88494788e54456c9/README.md">README</a> and <a href="https://github.com/MichaelJSoto/pirate-agent/blob/ced653c85bc781df567ecedd88494788e54456c9/docs/evidence/SUMMARY.md">evidence summary</a> at commit <code>ced653c</code>.'
   rows:
-    - measure: Structure
-      before: One Jupyter notebook, with the model and the exploration rate in global variables
-      after: Eight modules with no global state, and a command-line tool
-    - measure: Mazes
-      before: One 8 by 8 maze written into the notebook
-      after: Loaded from files or made by a generator that builds only solvable ones, and validated before use
+    - measure: Training run, seed 1671
+      before: <strong>384 games</strong> in <strong>179.9 seconds</strong>
+      after: <strong>296 games</strong> in <strong>18.0 seconds</strong>
+    - measure: Time per move
+      before: <strong>6.43 milliseconds</strong>
+      after: <strong>0.9 milliseconds</strong> (0.88 on the CS&nbsp;370 library versions)
+    - measure: Known dependency advisories
+      before: <strong>19</strong> (18 in Keras 3.5.0, 1 in protobuf)
+      after: <strong>0</strong>, checked by pip-audit on every push
+    - measure: Automated tests
+      before: None
+      after: <strong>140</strong>, run on every push
     - measure: Early stopping
       before: Declared, never read
-      after: A run that cannot learn stops as stalled, after 374 games instead of up to 15,000
+      after: A run that cannot learn stops as stalled, after <strong>374 games</strong> instead of up to 15,000
     - measure: Saved model
       before: Never saved or loaded
       after: Loaded only if its SHA-256 matches the run log and every layer class is on an allowlist
-    - measure: Training run, seed 1671
-      before: 384 games in 179.9 seconds
-      after: 296 games in 18.0 seconds
-    - measure: Time per move
-      before: 6.43 milliseconds
-      after: 0.9 milliseconds (0.88 on the CS&nbsp;370 library versions)
-    - measure: Known dependency advisories
-      before: 19 (18 in Keras 3.5.0, 1 in protobuf)
-      after: 0, checked by pip-audit on every push
-    - measure: Automated tests
-      before: None
-      after: 140, run on every push
+    - measure: Mazes
+      before: One 8 by 8 maze written into the notebook
+      after: Loaded from files or made by a generator that builds only solvable ones, and validated before use
+    - measure: Structure
+      before: One Jupyter notebook, with the model and the exploration rate in global variables
+      after: Eight modules with no global state, and a command-line tool
 
 enhancement_two:
   before: CS 300 program
   after: Version 2.4.4
   caption: 'Times at 100,000 courses on one computer. Sources: the abcu-course-planner <a href="https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/README.md">README</a> and <a href="https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/docs/BENCHMARKS.md">benchmarks</a>, and the <a href="https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/original/ProjectTwo.cpp">original program</a> for its length, at commit <code>5c26682</code>.'
   rows:
-    - measure: Structure
-      before: One 514-line file
-      after: Seven library modules built with CMake, tested on MSVC and on GCC with AddressSanitizer and UBSan
+    - measure: Adding one course to 100,000
+      before: Analyzed on paper, never measured
+      after: <strong>712.5 nanoseconds</strong> in the AVL tree, against <strong>221,901.7</strong> for a sorted vector
+    - measure: Looking up a course, AVL tree against std::map
+      before: Not measured
+      after: <strong>31% faster</strong> (274.1 against 394.5 nanoseconds)
+    - measure: Plan quality on 216,000 random catalogs
+      before: No plan to measure
+      after: The best plan in all but <strong>48</strong>, and never more than one term longer
+    - measure: Automated tests
+      before: None
+      after: <strong>83</strong>, run on every push on two compilers
     - measure: A catalog with a prerequisite loop
       before: Loaded, and reported success
       after: Refused, with every course in the loop named, in O(V&nbsp;+&nbsp;E)
@@ -52,51 +62,42 @@ enhancement_two:
     - measure: Semester plan
       before: None
       after: Term by term in O(V&nbsp;log&nbsp;V&nbsp;+&nbsp;E), with a lower bound that says when no shorter plan exists
-    - measure: Plan quality on 216,000 random catalogs
-      before: No plan to measure
-      after: The best plan in all but 48, and never more than one term longer
-    - measure: Adding one course to 100,000
-      before: Analyzed on paper, never measured
-      after: 712.5 nanoseconds in the AVL tree, against 221,901.7 for a sorted vector
-    - measure: Looking up a course, AVL tree against std::map
-      before: Not measured
-      after: 31% faster (274.1 against 394.5 nanoseconds)
     - measure: Catalog file
       before: Each prerequisite checked to exist
       after: Every line treated as untrusted input; size limits, strict CSV quoting and control-character checks
-    - measure: Automated tests
-      before: None
-      after: 83, run on every push on two compilers
+    - measure: Structure
+      before: One 514-line file
+      after: Seven library modules built with CMake, tested on MSVC and on GCC with AddressSanitizer and UBSan
 
 enhancement_three:
   before: CS 340 module and notebook
   after: Version 2.5.3
   caption: 'Times vary from run to run; document counts do not. Sources: the grazioso-salvare-dashboard <a href="https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/8fab42bae9a850f96d9cf9d2b50fac7246d71dbc/README.md">README</a> and <a href="https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/8fab42bae9a850f96d9cf9d2b50fac7246d71dbc/docs/evidence/README.md">measured evidence</a> at commit <code>8fab42b</code>.'
   rows:
+    - measure: Documents examined per rescue search
+      before: "<strong>9,999</strong>"
+      after: <strong>25, 19 and 32</strong>, exactly the matches
+    - measure: Data sent to the browser at start-up
+      before: <strong>4,466,980 bytes</strong>
+      after: <strong>3,102 bytes</strong> for one page
+    - measure: One injected <code>$where</code> filter
+      before: Ran <strong>26.1 seconds</strong> and returned all <strong>10,000</strong> records
+      after: Refused before it is sent, and again by the server
+    - measure: Reporting a stopped database
+      before: <strong>30.5 seconds</strong>, as an empty list
+      after: <strong>3.1 seconds</strong>, as an error
+    - measure: Concurrent creates from 8 threads
+      before: <strong>200</strong> records, <strong>32</strong> distinct numbers
+      after: <strong>120</strong> records, <strong>120</strong> distinct numbers
+    - measure: Automated tests
+      before: A custom harness with an in-memory fake database
+      after: <strong>254</strong>, against a real MongoDB server with logins on
     - measure: Database password
       before: Typed into the notebook, public for nearly three months
       after: Only in a file Git ignores; a secret scan fails the build if one reaches a tracked file
     - measure: Dashboard account
       before: Read and write rights
       after: Read only, one of three least-privilege roles
-    - measure: One injected <code>$where</code> filter
-      before: Ran 26.1 seconds and returned all 10,000 records
-      after: Refused before it is sent, and again by the server
     - measure: Bad records
       before: Any dictionary could be saved
       after: Refused on the server by a <code>$jsonSchema</code> validator
-    - measure: Documents examined per rescue search
-      before: "9,999"
-      after: 25, 19 and 32, exactly the matches
-    - measure: Data sent to the browser at start-up
-      before: 4,466,980 bytes
-      after: 3,102 bytes for one page
-    - measure: Reporting a stopped database
-      before: 30.5 seconds, as an empty list
-      after: 3.1 seconds, as an error
-    - measure: Concurrent creates from 8 threads
-      before: 200 records, 32 distinct numbers
-      after: 120 records, 120 distinct numbers
-    - measure: Automated tests
-      before: A custom harness with an in-memory fake database
-      after: 254, against a real MongoDB server with logins on

@@ -40,6 +40,7 @@
   --accent: #1b5c9a;
   --accent-ink: #154a7d;
   --accent-soft: #e5eef7;
+  --mark: #dde9f6; // the band on a marked code line; every syntax color keeps 4.6:1 on it
   --hover: #e7ebf0;
   --code-ground: #f3f5f8;
   --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
@@ -354,6 +355,35 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+// A link that leaves the site ends in a small arrow, so a reader knows before clicking. The arrow
+// is a drawn shape (an SVG used as a mask, filled in the secondary ink), not a font character,
+// so it looks the same in every font. It is decoration (each link's text names where it goes):
+// the box has no content, so a screen reader skips it. Links that play the video in its frame or
+// open a full-size image stay on the page and get none.
+main a[href^="http"]:not([target="review"]):not(.figure-full)::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.2em;
+  background-color: var(--ink-2);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9.5l7-7M4.5 2.5h5v5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 9.5l7-7M4.5 2.5h5v5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+// In a forced-colors (high contrast) theme the background would drop to the page color, so the
+// arrow takes the theme's link color instead.
+@media (forced-colors: active) {
+  main a[href^="http"]:not([target="review"]):not(.figure-full)::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
 // A visible ring around anything reached by keyboard.
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -541,6 +571,7 @@ pre code {
   color: var(--accent-ink);
 }
 
+
 // On a phone each row becomes a short block: the measure, then "before" and "after" lines.
 // The roles in the HTML keep the table meaning for screen readers when the display changes.
 @media (max-width: 40rem) {
@@ -708,6 +739,57 @@ pre code {
   padding-left: 1rem;
 }
 
+// The line or lines the page's text is about: a tinted band across the line numbers and the
+// code, with a bar in the accent at the left edge. The excerpt sets each band's line offset
+// (--mark-a, --mark-b); an unused band sits above the code, out of sight. Every syntax color
+// keeps at least 4.6:1 on the tint. The caption names the marked lines, so color is not the
+// only cue, and its small key matches the band.
+.excerpt-code {
+  --mark-a: -9;
+  --mark-b: -9;
+  --mark-a-y: calc(1rem + var(--mark-a) * 1.6em);
+  --mark-b-y: calc(1rem + var(--mark-b) * 1.6em);
+}
+
+// The gutter carries the bar and the band; an excerpt with no line numbers (the notebook) carries
+// both on its code instead.
+.excerpt-code .gutter,
+.excerpt-code > .highlight:first-child pre {
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 3px 1.6em, 3px 1.6em, 100% 1.6em, 100% 1.6em;
+  background-position: 0 var(--mark-a-y), 0 var(--mark-b-y), 0 var(--mark-a-y), 0 var(--mark-b-y);
+}
+
+// Beside a gutter, the code carries the band alone, one line tall and never repeated.
+.excerpt-code .gutter + .highlight pre {
+  background-image:
+    linear-gradient(var(--mark), var(--mark)),
+    linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 100% 1.6em, 100% 1.6em;
+  background-position: 0 var(--mark-a-y), 0 var(--mark-b-y);
+}
+
+.excerpt-mark {
+  color: var(--ink-2);
+}
+
+.excerpt-mark::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.375em;
+  border-left: 3px solid var(--accent);
+  background: var(--mark);
+  vertical-align: -0.05em;
+}
+
 pre {
   margin: 0;
   padding: 1rem 1.25rem;
@@ -785,8 +867,315 @@ pre {
   cursor: zoom-in;
 }
 
-// The code review video keeps a 16:9 frame with a light border while it loads.
+// A chart drawn from a repository's data file (render_charts.py). The plot is an SVG that
+// stretches to the column; every label is HTML text at a fixed size, so nothing shrinks on a
+// phone. Gridlines are hairlines one step off the white, lines are 2 pixels, and markers wear a
+// white ring where they cross. The frame matches the screenshots': white, a 1-pixel rule and
+// 8-pixel corners.
+.chart-frame {
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.chart-title {
+  margin: 0 0 0.25rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.chart-sub {
+  margin: 0 0 0.75rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.chart-key {
+  flex: none;
+  overflow: visible;
+}
+
+.chart-panels {
+  display: grid;
+  gap: 1.5rem 2rem;
+}
+
+@media (min-width: 48rem) {
+  .chart-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chart-panel-title {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+// Each panel: the vertical labels, the plot, then the horizontal labels under the plot.
+.chart-panel {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  border-radius: 4px;
+}
+
+.chart-panel:focus-visible {
+  outline-offset: 6px;
+}
+
+.chart-y {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.chart-plot {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.chart-x {
+  position: relative;
+  grid-row: 2;
+  grid-column: 2;
+  height: 1.5rem;
+}
+
+.chart-panel .chart-axis-name {
+  grid-row: 3;
+  grid-column: 2;
+}
+
+.chart-y span,
+.chart-x span {
+  position: absolute;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chart-y span {
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.chart-x span {
+  top: 0.375rem;
+  transform: translateX(-50%);
+}
+
+.chart-axis-name {
+  margin: 0.25rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.chart-svg,
+.chart-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-grid {
+  stroke: #e6eaef;
+  stroke-width: 1;
+}
+
+.chart-base {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+// The shaded stretch a chart note names ("Shaded: polishing routes"), in the mark tint so it
+// reads against the white plot.
+.chart-band {
+  fill: var(--mark);
+}
+
+.chart-rule {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// A note on the plot, in the empty corner the data leaves; on a phone the plot is too narrow to
+// leave one, so the same notes appear under the chart instead.
+.chart-note {
+  position: absolute;
+  max-width: 18rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.chart-note-low {
+  color: var(--ink-2);
+}
+
+.chart-notes-small {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .chart-frame {
+    padding: 1rem 0.875rem 0.875rem;
+  }
+
+  .chart-plot .chart-note {
+    display: none;
+  }
+
+  .chart-notes-small {
+    display: block;
+    margin: 0.75rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+}
+
+// The readout charts.js adds: a thin line at the point and a box listing each series there.
+.chart-crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink-2);
+  pointer-events: none;
+}
+
+// The dot on each line at the readout's point: 10 pixels with a 2-pixel white ring.
+.chart-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+.chart-tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  margin: 0 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tip p {
+  margin: 0;
+}
+
+.chart-tip-head {
+  margin-bottom: 0.25rem;
+  color: var(--ink-2);
+}
+
+.chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.chart-tip-key {
+  flex: none;
+  width: 0.75rem;
+  height: 2px;
+}
+
+.chart-tip-row strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tip-row span:last-child {
+  color: var(--ink-2);
+}
+
+// The table view under each chart: closed until asked for, like the transcript.
+.chart-table {
+  margin: -1rem 0 2rem;
+}
+
+.chart-table summary {
+  padding: 0.5rem 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chart-table summary:hover {
+  color: var(--accent-ink);
+}
+
+.chart-numbers td {
+  font-variant-numeric: tabular-nums;
+}
+
+// A word around each row header ("Game 32") that only a phone shows, where the column headers hide.
+.chart-numbers .row-word {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .chart-numbers .row-word {
+    display: inline;
+  }
+}
+
+// The code review video keeps a 16:9 frame with a light border while it loads. A line of text
+// shares the frame's one grid cell, under the player: it shows only until the player paints over
+// it, so a slow or blocked load says what is happening instead of leaving an empty box.
 .video {
+  display: grid;
   aspect-ratio: 16 / 9;
   margin: 1.5rem 0 0.75rem;
   border: 1px solid var(--rule);
@@ -795,11 +1184,81 @@ pre {
   background: var(--code-ground);
 }
 
+.video > * {
+  grid-area: 1 / 1;
+}
+
+.video-wait {
+  align-self: center;
+  justify-self: center;
+  max-width: 24rem;
+  margin: 0;
+  padding: 1rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
 .video iframe {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+// The video's transcript: closed until a reader asks for it, then read like the rest of the page.
+.transcript {
+  margin: 0 0 1.1em;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.transcript summary {
+  padding: 0.75rem 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.transcript summary:hover {
+  color: var(--accent-ink);
+}
+
+.summary-meta {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.transcript[open] {
+  padding-bottom: 0.5rem;
+}
+
+.transcript h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1875rem;
+}
+
+.transcript h4 {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.transcript h5 {
+  margin: 1.25rem 0 0.375rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.transcript-time {
+  margin-left: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 // ---------------------------------------------------------------------------------------------

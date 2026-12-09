@@ -68,7 +68,9 @@ Code review <a href="{{ "/code-review/#finding-d10" | relative_url }}">finding D
 
 ## The Dashboard, Before and After
 
-{% include figure.html id="dashboard_cs340_water_rescue" alt="The CS 340 dashboard running inside Jupyter with Water Rescue selected: radio buttons, a wide table of 25 records showing every field, a pie chart of nine breeds, and a map with one pin." caption="CS&nbsp;340: the dashboard ran only inside Jupyter and loaded all 10,000 records into the browser at start-up." %}
+Both screenshots show the Water Rescue search: the CS&nbsp;340 dashboard first, then version 2.5.3 below it.
+
+{% include figure.html id="dashboard_cs340_water_rescue" alt="The CS 340 dashboard with Water Rescue selected: radio buttons, a wide table of 25 records showing every field, a pie chart of nine breeds, and a map with one pin." caption="CS&nbsp;340: the dashboard ran only inside Jupyter, in the course’s Codio workspace, and loaded all 10,000 records into the browser at start-up." %}
 
 {% include figure.html id="dashboard_enhanced_water_rescue" alt="The enhanced dashboard with Water Rescue selected: rescue-type buttons, 25 candidate dogs in a paged table, the selected dog's details and map location, a bar chart of breeds, and a table of outcomes." caption="Version 2.5.3: a standalone Dash app that asks the server for ten rows at a time through a read-only account." %}
 

@@ -2,13 +2,17 @@
   One chart or screenshot with its caption. A page passes id (a key in _data/images.yml), alt
   (what the image shows, for readers who cannot see it) and caption (what to notice in it).
   Programmer: Michael Soto | Date: December 9, 2026
-  Intent: every image on the site has alt text, a caption and a fixed size, so nothing shifts
-  while it loads.
-  Decision: width and height come from _data/images.yml, which the copy script reads from the
-  image file itself; lazy loading waits to fetch images until a reader scrolls near them.
+  Intent: every image on the site has alt text, a caption, a fixed size so nothing shifts while
+  it loads, and a link to the file in its repository at the commit it was copied from.
+  Decision: width, height and source come from _data/images.yml, which the copy script reads from
+  the image file itself; lazy loading waits to fetch images until a reader scrolls near them. An
+  image wider than the column also links to its full-size file, from the picture and from the
+  caption; the picture's link is skipped by the Tab key, so a keyboard reaches that file once.
 {%- endcomment -%}
 {%- assign image = site.data.images[include.id] -%}
+{%- assign wide = false -%}
+{%- if image.width > 1000 -%}{%- assign wide = true -%}{%- endif -%}
 <figure class="figure">
-<img src="{{ image.src | relative_url }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ include.alt }}" loading="lazy" decoding="async">
-<figcaption>{{ include.caption }}</figcaption>
+{% if wide %}<a class="figure-full" href="{{ image.src | relative_url }}" tabindex="-1">{% endif %}<img src="{{ image.src | relative_url }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ include.alt }}" loading="lazy" decoding="async">{% if wide %}</a>{% endif %}
+<figcaption>{{ include.caption }}<span class="source">Source: <a href="{{ image.source }}"><code>{{ image.path }}</code></a> in {{ image.repository }} at commit <code>{{ image.commit }}</code>{% if image.crop %}, cropped to the app{% endif %}.{% if wide %} <a href="{{ image.src | relative_url }}">Open full size</a>{% endif %}</span></figcaption>
 </figure>

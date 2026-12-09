@@ -16,6 +16,20 @@ description: Michael Soto's CS 499 ePortfolio at Southern New Hampshire Universi
 
 I entered the Computer Science program at Southern New Hampshire University in fall 2025 aiming to become a software developer, and I am finishing it in December 2026 with a narrower target: secure AI software engineering, building software that uses AI with security designed in from the start. I have not held a software job yet. This ePortfolio, built in my capstone course, CS&nbsp;499, is my work history instead. It holds three projects from earlier courses, each rebuilt, tested, and measured beside its original code. Five sections below are named for the program's five outcomes, and the last two say where I am headed and how the three artifacts fit together.
 
+<nav class="on-page on-page-toc" aria-label="On this page">
+<p class="label">On this page</p>
+<ul>
+<li><a href="#outcome1-collaborating-in-a-team">Outcome&nbsp;1: Collaborating in a Team</a></li>
+<li><a href="#outcome2-communicating-with-stakeholders">Outcome&nbsp;2: Communicating With Stakeholders</a></li>
+<li><a href="#outcome3-data-structures-and-algorithms">Outcome&nbsp;3: Data Structures and Algorithms</a></li>
+<li><a href="#outcome4-software-engineering-and-databases">Outcome&nbsp;4: Software Engineering and Databases</a></li>
+<li><a href="#outcome5-security">Outcome&nbsp;5: Security</a></li>
+<li><a href="#where-i-am-headed">Where I Am Headed</a></li>
+<li><a href="#how-the-three-artifacts-fit-together">How the Three Artifacts Fit Together</a></li>
+<li><a href="#the-work">The Work</a></li>
+</ul>
+</nav>
+
 ## Outcome&nbsp;1: Collaborating in a Team
 
 My program was online, so I never shared a codebase with a classmate. Collaboration happened in writing instead, starting on the discussion boards. In CS&nbsp;330, a classmate planned to steer a camera with a game controller, and my reply explained why ignoring small stick movements one axis at a time makes diagonal moves feel sticky, and how to fix it. In CS&nbsp;370, another classmate wrote that AlphaGo Zero learned Go without any domain rules, and I quoted the original paper to show it still needed the game's rules. Useful review is specific and checkable.
@@ -62,22 +76,25 @@ All three began in my [code review video](/code-review/). Algorithm design (Outc
 <ul class="work">
 <li>
 <h3 id="code-review"><a href="{{ "/code-review/" | relative_url }}">Code Review</a></h3>
-<p class="meta">Milestone One, recorded November 2026, 29 minutes</p>
+<p class="meta">Milestone One, a 29:30 video recorded in November 2026</p>
 <p>A walkthrough of all three original projects before any enhancement began: 36 findings from a structured review checklist, and the enhancement planned for each project.</p>
 </li>
 <li>
 <h3 id="enhancement-one-software-design-and-engineering"><a href="{{ "/enhancement-one/" | relative_url }}">Enhancement One: Software Design and Engineering</a></h3>
 <p class="meta">Pirate agent from CS&nbsp;370, Python and deep Q-learning</p>
+<p class="meta outcomes-meta">{{ site.data.outcomes.enhancement_one }}</p>
 <p>One notebook became a tested Python package. The same training run fell from 384 games in 179.9 seconds to 296 games in 18.0 seconds, and known dependency advisories fell from 19 to 0.</p>
 </li>
 <li>
 <h3 id="enhancement-two-algorithms-and-data-structures"><a href="{{ "/enhancement-two/" | relative_url }}">Enhancement Two: Algorithms and Data Structures</a></h3>
 <p class="meta">ABCU course planner from CS&nbsp;300, C++</p>
+<p class="meta outcomes-meta">{{ site.data.outcomes.enhancement_two }}</p>
 <p>One 514-line program became a graph-based library that plans semesters. At 100,000 courses, adding one course took 712.5 nanoseconds in the AVL tree against 221,901.7 for a sorted vector.</p>
 </li>
 <li>
 <h3 id="enhancement-three-databases"><a href="{{ "/enhancement-three/" | relative_url }}">Enhancement Three: Databases</a></h3>
 <p class="meta">Grazioso Salvare dashboard from CS&nbsp;340, Python and MongoDB</p>
+<p class="meta outcomes-meta">{{ site.data.outcomes.enhancement_three }}</p>
 <p>A notebook and a CRUD module became a locked-down database and a standalone dashboard. Each rescue search now examines exactly the dogs it returns, 25, 19 or 32 documents, instead of 9,999.</p>
 </li>
 </ul>

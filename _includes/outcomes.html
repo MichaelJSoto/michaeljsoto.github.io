@@ -1,0 +1,7 @@
+{%- comment -%}
+  The course outcomes an enhancement meets, under the opening paragraph of its page.
+  Programmer: Michael Soto | Date: December 9, 2026
+  Intent: name the outcomes first, then point to the narrative section that argues each one.
+  Decision: the sentence comes from _data/outcomes.yml, which the home page reads too.
+{%- endcomment -%}
+<p class="outcomes"><span class="outcomes-label">Course outcomes.</span> {{ site.data.outcomes[include.id] }} The narrative’s <a href="#narrative-course-outcomes">Course Outcomes</a> section shows the evidence for each.</p>

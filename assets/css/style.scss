@@ -44,8 +44,10 @@
   --code-ground: #f3f5f8;
   --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo, monospace;
-  --measure: 36em; // about 70 characters a line, a comfortable reading length
-  --wide: 52em; // tables, code and charts may run wider than the text
+  --measure: 36rem; // about 70 characters a line at the body size, a comfortable reading length
+  --wide: 58.5rem; // tables, code and charts may run wider than the text
+  // Both are in rem, not em, so every block in the column ends at the same edge whatever its own
+  // font size: an em-based measure made the lead, the headings and the footer each end elsewhere.
 }
 
 *,
@@ -121,17 +123,18 @@ body {
   }
 }
 
-// Text stays at a reading width; evidence blocks may be wider.
-main > *,
-.site-footer > * {
+// Text stays at a reading width; evidence blocks, the page title and the footer may be wider.
+main > * {
   max-width: var(--measure);
 }
 
+main > h1,
 main > .ledger-wrap,
 main > .excerpt,
 main > .figure,
 main > .video,
-main > .stack-table {
+main > .stack-table,
+.site-footer {
   max-width: var(--wide);
 }
 
@@ -163,6 +166,12 @@ main:focus {
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--ink-2);
+}
+
+// The university's name never breaks across lines; on a wide screen the rail's tagline is a
+// little smaller so the name fits the rail on one line.
+.site-tagline .name {
+  white-space: nowrap;
 }
 
 .site-focus {
@@ -216,8 +225,10 @@ main:focus {
   line-height: 1.3;
 }
 
-// The course category under each project name shows only where there is room for it.
-.page-detail {
+// Under each project name: the enhancement number and course category where there is room for
+// both, the number alone on a phone.
+.page-detail,
+.page-short {
   display: none;
   margin-top: 0.125rem;
   font-size: 0.8125rem;
@@ -225,13 +236,27 @@ main:focus {
   color: var(--ink-2);
 }
 
-.pages a[aria-current="page"] .page-detail {
+.pages a[aria-current="page"] .page-detail,
+.pages a[aria-current="page"] .page-short {
   color: var(--accent-ink);
+}
+
+@media (max-width: 39.99rem) {
+  .page-short {
+    display: block;
+  }
+}
+
+@media (min-width: 40rem) {
+  .page-detail {
+    display: block;
+  }
 }
 
 @media (min-width: 64rem) {
   .site-tagline {
     margin-top: 0.5rem;
+    font-size: 0.875rem;
   }
 
   .site-focus {
@@ -247,10 +272,6 @@ main:focus {
     margin: 0 -0.75rem;
     border-color: transparent;
     background: transparent;
-  }
-
-  .page-detail {
-    display: block;
   }
 }
 
@@ -282,8 +303,8 @@ h2 {
 }
 
 h3 {
-  margin: 2.25rem 0 0.625rem;
-  font-size: 1.1875rem;
+  margin: 2.5rem 0 0.625rem;
+  font-size: 1.3125rem;
   font-weight: 650;
 }
 
@@ -363,6 +384,21 @@ code {
   font-size: 0.875em;
 }
 
+// Code inside a block takes the block's size, so the size is not reduced twice.
+pre code {
+  font-size: inherit;
+}
+
+// Words for screen readers only, such as the item a download link belongs to.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 :not(pre) > code {
   padding: 0.1em 0.3em;
   border: 1px solid var(--rule);
@@ -398,6 +434,45 @@ code {
   color: var(--ink-2);
 }
 
+.on-page div + div {
+  margin-top: 0.75rem;
+}
+
+// An enhancement page's jump links: the page's sections and the narrative's, side by side from
+// 1024 pixels up, as wide as the table under them, so the table still starts in the first screen.
+@media (min-width: 64rem) {
+  main > .on-page-split {
+    max-width: var(--wide);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+  }
+
+  .on-page-split div + div {
+    margin-top: 0;
+  }
+
+  main > .on-page-toc {
+    max-width: var(--wide);
+  }
+}
+
+// The home page's jump links are full section names, so they sit in columns.
+.on-page-toc ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.25rem 1.25rem;
+}
+
+// The outcomes an enhancement meets, under its opening paragraph.
+.outcomes {
+  font-size: 1rem;
+}
+
+.outcomes-label {
+  font-weight: 650;
+}
+
 // A short line under a table, chart or excerpt that says where its numbers come from.
 .source {
   font-size: 0.9375rem;
@@ -409,8 +484,9 @@ code {
 // Evidence: before and after tables, code excerpts and charts.
 // ---------------------------------------------------------------------------------------------
 
-.ledger-wrap {
-  margin: 1.25rem 0 1.5rem;
+.ledger-wrap,
+.stack-table {
+  margin: 1.25rem 0 2rem;
 }
 
 .ledger,
@@ -573,19 +649,34 @@ code {
   color: var(--accent-ink);
 }
 
+.excerpt-commit {
+  color: var(--ink-2);
+}
+
 .highlight {
   margin: 0;
 }
 
 // The excerpt's wrapper does the sideways scrolling, so a keyboard can reach it; the code
-// inside sizes to its longest line so the padding still shows at the end of a scroll.
+// inside sizes to its longest line so the padding still shows at the end of a scroll. The
+// backgrounds draw a soft shadow at the right edge while more code lies beyond it: the shadow
+// stays at the edge, and a patch of the code color that scrolls with the code covers it once
+// the end of the longest line is in view.
 .excerpt-code {
+  display: flex;
   overflow-x: auto;
   border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--code-ground);
+  background:
+    linear-gradient(to left, var(--code-ground) 45%, rgba(243, 245, 248, 0)) right center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, rgba(23, 32, 45, 0.16), rgba(23, 32, 45, 0)) right center / 0.875rem 100% no-repeat scroll,
+    var(--code-ground);
   scrollbar-width: thin;
   scrollbar-color: var(--rule-strong) transparent;
+}
+
+.excerpt-code .highlight {
+  flex: 1 0 auto;
 }
 
 .excerpt-code pre {
@@ -597,6 +688,26 @@ code {
   background: none;
 }
 
+// The line numbers match GitHub's and stay in view while the code scrolls sideways.
+.excerpt-code .gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  width: auto;
+  min-width: 0;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--rule);
+  background: var(--code-ground);
+  color: var(--ink-2);
+  text-align: right;
+  user-select: none;
+}
+
+.excerpt-code .gutter + .highlight pre {
+  padding-left: 1rem;
+}
+
 pre {
   margin: 0;
   padding: 1rem 1.25rem;
@@ -605,11 +716,28 @@ pre {
   border-radius: 8px;
   background: var(--code-ground);
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem; // 14 pixels: the longest excerpt line (100 characters) fits the wide column whole
   line-height: 1.6;
   tab-size: 4;
   scrollbar-width: thin;
   scrollbar-color: var(--rule-strong) transparent;
+}
+
+// The code review findings: a narrow column for the id and the area, the rest for the finding.
+// The row a link points to is tinted, so the reader sees which finding it named.
+@media (min-width: 40rem) {
+  .findings tbody th {
+    width: 3.5rem;
+  }
+
+  .findings td[data-label="Area"] {
+    width: 10rem;
+  }
+}
+
+.findings tr:target th,
+.findings tr:target td {
+  background: var(--accent-soft);
 }
 
 // Rouge's token classes, in a quiet palette; each color passes 4.5:1 on the code background.
@@ -639,10 +767,22 @@ pre {
 }
 
 .figure figcaption {
+  max-width: var(--measure);
   margin-top: 0.625rem;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--ink-2);
+}
+
+// The source of a chart or screenshot, on its own line under the caption.
+.figure .source {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.figure-full {
+  display: block;
+  cursor: zoom-in;
 }
 
 // The code review video keeps a 16:9 frame with a light border while it loads.
@@ -668,7 +808,7 @@ pre {
 
 .work {
   list-style: none;
-  margin: 1.25rem 0 0;
+  margin: 1.25rem 0 1.5rem;
   padding: 0;
   border-top: 1px solid var(--rule);
 }
@@ -684,9 +824,13 @@ pre {
 }
 
 .work .meta {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.125rem;
   font-size: 0.9375rem;
   color: var(--ink-2);
+}
+
+.work .meta + p:not(.meta) {
+  margin-top: 0.5rem;
 }
 
 .work p:last-child {

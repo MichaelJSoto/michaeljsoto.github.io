@@ -27,15 +27,16 @@
     {%- comment %} The first thing a keyboard user reaches: a link straight past the navigation to the page itself. {% endcomment %}
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="site">
-      <header class="rail" id="top">
+      {%- comment %} No id="top" here: with no element of that id, the Back to top link scrolls to the very top of the page, even while the rail stays in view beside it. {% endcomment %}
+      <header class="rail">
         <p class="site-name"><a href="{{ "/" | relative_url }}">{{ site.title }}</a></p>
-        <p class="site-tagline">Computer Science ePortfolio, Southern New Hampshire University</p>
+        <p class="site-tagline">Computer Science ePortfolio, <span class="name">Southern New Hampshire University</span></p>
         <p class="site-focus">Secure AI software engineering</p>
         {%- comment %} One link per page from _data/navigation.yml; aria-current tells a screen reader which page is open. {% endcomment %}
         <nav aria-label="ePortfolio pages">
           <ul class="pages">
             {%- for item in site.data.navigation %}
-            <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><span class="page-title">{{ item.title }}</span>{% if item.detail %}<span class="page-detail">{{ item.detail }}</span>{% endif %}</a></li>
+            <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><span class="page-title">{{ item.title }}</span>{% if item.detail %}<span class="page-detail">{{ item.detail }}</span>{% endif %}{% if item.short %}<span class="page-short">{{ item.short }}</span>{% endif %}</a></li>
             {%- endfor %}
           </ul>
         </nav>
@@ -54,7 +55,7 @@
             <li><a href="mailto:michael@michaeljsoto.com">michael@michaeljsoto.com</a></li>
             <li><a href="https://github.com/MichaelJSoto">GitHub</a></li>
           </ul>
-          <p class="colophon">Michael Soto, CS&nbsp;499 Computer Science Capstone, Southern New Hampshire University, December 2026. <a href="#top">Back to top</a></p>
+          <p class="colophon">Michael Soto, CS&nbsp;499 Computer Science Capstone, Southern New Hampshire University, December 2026.{% unless page.short %} <a href="#top">Back to top</a>{% endunless %}</p>
         </footer>
       </div>
     </div>

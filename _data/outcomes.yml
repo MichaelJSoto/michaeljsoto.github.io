@@ -1,0 +1,9 @@
+# The course outcomes each enhancement meets, as its narrative's Course Outcomes section states them.
+# Programmer: Michael Soto | Date: December 9, 2026
+# Intent: the home page's list of the work and each enhancement page say which of the program's
+# five outcomes the artifact proves, so a reader does not have to piece it together from prose.
+# Decision: one sentence per enhancement, kept in one place for both pages; verify_final.py checks
+# every number in it against the narrative.
+enhancement_one: "Meets Outcomes&nbsp;2, 4 and 5, partly meets Outcome&nbsp;1, and adds evidence for Outcome&nbsp;3."
+enhancement_two: "Meets Outcomes&nbsp;3, 4 and 5, partly meets Outcome&nbsp;1, and adds evidence for Outcome&nbsp;2."
+enhancement_three: "Meets all five outcomes, 1 through 5."

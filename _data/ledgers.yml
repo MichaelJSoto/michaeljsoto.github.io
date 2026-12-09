@@ -1,14 +1,14 @@
 # The before and after tables on the three enhancement pages.
 # Programmer: Michael Soto | Date: December 9, 2026
 # Intent: one row per change a reader can check, with the original's value beside the enhanced one.
-# Decision: every number comes from the repository named in the caption (its README, evidence
-# files or benchmarks), so the table and the repository say the same thing. The tables are
-# data, not page text, so all three render the same way through _includes/ledger.html.
+# Decision: every number comes from a document the caption links, at the commit the code zip was
+# built from, so a reader can check each row and the table cannot drift from the repository. The
+# tables are data, not page text, so all three render the same way through _includes/ledger.html.
 
 enhancement_one:
   before: CS 370 notebook
   after: Version 2.1.3
-  caption: Times measured on one laptop CPU with the CS&nbsp;370 seed (1671) and maze. Sources are the pirate-agent README and its evidence summary.
+  caption: 'Times measured on one laptop CPU with the CS&nbsp;370 seed (1671) and maze. Sources: the pirate-agent <a href="https://github.com/MichaelJSoto/pirate-agent/blob/ced653c85bc781df567ecedd88494788e54456c9/README.md">README</a> and <a href="https://github.com/MichaelJSoto/pirate-agent/blob/ced653c85bc781df567ecedd88494788e54456c9/docs/evidence/SUMMARY.md">evidence summary</a> at commit <code>ced653c</code>.'
   rows:
     - measure: Structure
       before: One Jupyter notebook, with the model and the exploration rate in global variables
@@ -38,7 +38,7 @@ enhancement_one:
 enhancement_two:
   before: CS 300 program
   after: Version 2.4.4
-  caption: Times at 100,000 courses on one computer. Sources are the abcu-course-planner README and BENCHMARKS.md.
+  caption: 'Times at 100,000 courses on one computer. Sources: the abcu-course-planner <a href="https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/README.md">README</a> and <a href="https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/docs/BENCHMARKS.md">benchmarks</a>, and the <a href="https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/original/ProjectTwo.cpp">original program</a> for its length, at commit <code>5c26682</code>.'
   rows:
     - measure: Structure
       before: One 514-line file
@@ -69,9 +69,9 @@ enhancement_two:
       after: 83, run on every push on two compilers
 
 enhancement_three:
-  before: CS 340
+  before: CS 340 module and notebook
   after: Version 2.5.3
-  caption: Counts and times from the grazioso-salvare-dashboard README and its measured evidence. Times vary from run to run; document counts do not.
+  caption: 'Times vary from run to run; document counts do not. Sources: the grazioso-salvare-dashboard <a href="https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/8fab42bae9a850f96d9cf9d2b50fac7246d71dbc/README.md">README</a> and <a href="https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/8fab42bae9a850f96d9cf9d2b50fac7246d71dbc/docs/evidence/README.md">measured evidence</a> at commit <code>8fab42b</code>.'
   rows:
     - measure: Database password
       before: Typed into the notebook, public for nearly three months

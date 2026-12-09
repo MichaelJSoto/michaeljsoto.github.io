@@ -7,7 +7,7 @@ permalink: /enhancement-three/
   The Enhancement Three page: the CS 340 Grazioso Salvare dashboard, before and after.
   Programmer: Michael Soto | Date: December 9, 2026
   Intent: everything a reader needs to judge this enhancement on one page: what changed,
-  measured; the code itself; where to check each claim; and the full narrative.
+  measured; the outcomes it meets; the code itself; where to check each claim; and the full narrative.
   Decision: the table, code excerpts, screenshots and narrative are included from files that
   scripts build from the repository and the Word narrative, so this page cannot disagree with them.
 {%- endcomment -%}
@@ -17,16 +17,30 @@ permalink: /enhancement-three/
 
 <p class="lead">The artifact is the Grazioso Salvare animal shelter dashboard from CS&nbsp;340, Client/Server Development: a Python and MongoDB application that helps a search and rescue dog trainer find candidates among 10,000 Austin Animal Center records. I rebuilt the CS&nbsp;340 CRUD module and Jupyter notebook into a locked-down MongoDB back end and a standalone Dash dashboard that reads through a read-only account.</p>
 
-<nav class="on-page" aria-label="On this page">
+{% include outcomes.html id="enhancement_three" %}
+
+<nav class="on-page on-page-split" aria-label="On this page">
+<div>
 <p class="label">On this page</p>
 <ul>
-<li><a href="#before-and-after">Before and after</a></li>
-<li><a href="#code-and-downloads">Code and downloads</a></li>
-<li><a href="#the-code-before-and-after">The code, before and after</a></li>
-<li><a href="#the-dashboard-before-and-after">The dashboard, before and after</a></li>
+<li><a href="#before-and-after">Before and After</a></li>
+<li><a href="#code-and-downloads">Code and Downloads</a></li>
+<li><a href="#the-code-before-and-after">The Code, Before and After</a></li>
+<li><a href="#the-dashboard-before-and-after">The Dashboard, Before and After</a></li>
 <li><a href="#evidence">Evidence</a></li>
 <li><a href="#narrative">Narrative</a></li>
 </ul>
+</div>
+<div>
+<p class="label">In the narrative</p>
+<ul>
+<li><a href="#narrative-artifact-description">Artifact Description</a></li>
+<li><a href="#narrative-justification-for-inclusion">Justification for Inclusion</a></li>
+<li><a href="#narrative-course-outcomes">Course Outcomes</a></li>
+<li><a href="#narrative-reflection-on-the-process">Reflection on the Process</a></li>
+<li><a href="#narrative-references">References</a></li>
+</ul>
+</div>
 </nav>
 
 ## Before and After
@@ -44,7 +58,7 @@ permalink: /enhancement-three/
 
 ## The Code, Before and After
 
-Code review finding D10: the CS&nbsp;340 `read()` method passed any filter to MongoDB, `$where` included, and one `$where` filter ran for 26.1 seconds and returned all 10,000 records. The enhanced query builder rebuilds every filter from an allowlist of fields, comparison operators and typed values, and the server runs with JavaScript turned off.
+Code review <a href="{{ "/code-review/#finding-d10" | relative_url }}">finding D10</a>: the CS&nbsp;340 `read()` method passed any filter to MongoDB, `$where` included, and one `$where` filter ran for 26.1 seconds and returned all 10,000 records. The enhanced query builder rebuilds every filter from an allowlist of fields, comparison operators and typed values, and the server runs with JavaScript turned off.
 
 {% include excerpts/three-before.html %}
 

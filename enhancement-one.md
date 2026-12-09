@@ -7,7 +7,7 @@ permalink: /enhancement-one/
   The Enhancement One page: the CS 370 pirate agent, before and after.
   Programmer: Michael Soto | Date: December 9, 2026
   Intent: everything a reader needs to judge this enhancement on one page: what changed,
-  measured; the code itself; where to check each claim; and the full narrative.
+  measured; the outcomes it meets; the code itself; where to check each claim; and the full narrative.
   Decision: the table, code excerpts, chart and narrative are included from files that scripts
   build from the repository and the Word narrative, so this page cannot disagree with them.
 {%- endcomment -%}
@@ -17,16 +17,30 @@ permalink: /enhancement-one/
 
 <p class="lead">The artifact is the pirate treasure-hunt agent from CS&nbsp;370, Current and Emerging Trends in Computer Science: a deep Q-learning network that learns to guide a pirate through an 8 by 8 maze to the treasure from any of its 50 open cells. I rebuilt the single CS&nbsp;370 notebook into a tested, configurable, and secured Python package with its own command-line tool.</p>
 
-<nav class="on-page" aria-label="On this page">
+{% include outcomes.html id="enhancement_one" %}
+
+<nav class="on-page on-page-split" aria-label="On this page">
+<div>
 <p class="label">On this page</p>
 <ul>
-<li><a href="#before-and-after">Before and after</a></li>
-<li><a href="#code-and-downloads">Code and downloads</a></li>
-<li><a href="#the-code-before-and-after">The code, before and after</a></li>
+<li><a href="#before-and-after">Before and After</a></li>
+<li><a href="#code-and-downloads">Code and Downloads</a></li>
+<li><a href="#the-code-before-and-after">The Code, Before and After</a></li>
 <li><a href="#training">Training</a></li>
 <li><a href="#evidence">Evidence</a></li>
 <li><a href="#narrative">Narrative</a></li>
 </ul>
+</div>
+<div>
+<p class="label">In the narrative</p>
+<ul>
+<li><a href="#narrative-artifact-description">Artifact Description</a></li>
+<li><a href="#narrative-justification-for-inclusion">Justification for Inclusion</a></li>
+<li><a href="#narrative-course-outcomes">Course Outcomes</a></li>
+<li><a href="#narrative-reflection-on-the-process">Reflection on the Process</a></li>
+<li><a href="#narrative-references">References</a></li>
+</ul>
+</div>
 </nav>
 
 ## Before and After
@@ -44,7 +58,7 @@ permalink: /enhancement-one/
 
 ## The Code, Before and After
 
-Code review finding S1 was global state. In CS&nbsp;370, `qtrain()` changed a global `epsilon`, the exploration rate, so a second training run silently began where the first one ended. The package gives every run its own fresh state, so two runs never share it.
+Code review <a href="{{ "/code-review/#finding-s1" | relative_url }}">finding S1</a> was global state. In CS&nbsp;370, `qtrain()` changed a global `epsilon`, the exploration rate, so a second training run silently began where the first one ended. The package gives every run its own fresh state, so two runs never share it.
 
 {% include excerpts/one-before.html %}
 
@@ -52,7 +66,7 @@ Code review finding S1 was global state. In CS&nbsp;370, `qtrain()` changed a gl
 
 ## Training
 
-{% include figure.html id="pirate_training_curve" alt="Line chart of the win rate over the last 32 games for seed 1671, rising to 100 percent; every cell wins at game 286 and the routes are polished by game 296." caption="The enhanced package's reference run. Every cell wins at game 286, and polishing until game 296 makes every route a shortest one. The CS&nbsp;370 notebook needed 384 games on the same maze and seed." %}
+{% include figure.html id="pirate_training_curve" alt="Line chart of the win rate over the last 32 games for seed 1671, rising to 100 percent; every cell wins at game 286 and the routes are polished by game 296." caption="The enhanced package’s reference run. Every cell wins at game 286, and polishing until game 296 makes every route a shortest one. The CS&nbsp;370 notebook needed 384 games on the same maze and seed." %}
 
 ## Evidence
 

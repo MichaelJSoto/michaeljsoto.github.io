@@ -7,7 +7,7 @@ permalink: /enhancement-two/
   The Enhancement Two page: the CS 300 ABCU course planner, before and after.
   Programmer: Michael Soto | Date: December 9, 2026
   Intent: everything a reader needs to judge this enhancement on one page: what changed,
-  measured; the code itself; where to check each claim; and the full narrative.
+  measured; the outcomes it meets; the code itself; where to check each claim; and the full narrative.
   Decision: the table, code excerpts, chart and narrative are included from files that scripts
   build from the repository and the Word narrative, so this page cannot disagree with them.
 {%- endcomment -%}
@@ -15,18 +15,32 @@ permalink: /enhancement-two/
 
 # Enhancement Two: Algorithms and Data Structures
 
-<p class="lead">The artifact is the ABCU course planner from CS&nbsp;300, Data Structures and Algorithms: Analysis and Design: a C++ command-line program for academic advisors, built on a self-balancing binary search tree. I rebuilt the single 514-line program into a tested C++ library that models prerequisites as a directed graph, plans a student's semesters, and measures its own data structure choice.</p>
+<p class="lead">The artifact is the ABCU course planner from CS&nbsp;300, Data Structures and Algorithms: Analysis and Design: a C++ command-line program for academic advisors, built on a self-balancing binary search tree. I rebuilt the single 514-line program into a tested C++ library that models prerequisites as a directed graph, plans a student’s semesters, and measures its own data structure choice.</p>
 
-<nav class="on-page" aria-label="On this page">
+{% include outcomes.html id="enhancement_two" %}
+
+<nav class="on-page on-page-split" aria-label="On this page">
+<div>
 <p class="label">On this page</p>
 <ul>
-<li><a href="#before-and-after">Before and after</a></li>
-<li><a href="#code-and-downloads">Code and downloads</a></li>
-<li><a href="#the-code-before-and-after">The code, before and after</a></li>
+<li><a href="#before-and-after">Before and After</a></li>
+<li><a href="#code-and-downloads">Code and Downloads</a></li>
+<li><a href="#the-code-before-and-after">The Code, Before and After</a></li>
 <li><a href="#benchmarks">Benchmarks</a></li>
 <li><a href="#evidence">Evidence</a></li>
 <li><a href="#narrative">Narrative</a></li>
 </ul>
+</div>
+<div>
+<p class="label">In the narrative</p>
+<ul>
+<li><a href="#narrative-artifact-description">Artifact Description</a></li>
+<li><a href="#narrative-justification-for-inclusion">Justification for Inclusion</a></li>
+<li><a href="#narrative-course-outcomes">Course Outcomes</a></li>
+<li><a href="#narrative-reflection-on-the-process">Reflection on the Process</a></li>
+<li><a href="#narrative-references">References</a></li>
+</ul>
+</div>
 </nav>
 
 ## Before and After
@@ -44,7 +58,7 @@ permalink: /enhancement-two/
 
 ## The Code, Before and After
 
-Code review finding A6: CS&nbsp;300 loaded a catalog where two courses required each other. Its only check was that each prerequisite names a real course. The library runs a three-color depth-first search over the whole catalog in O(V&nbsp;+&nbsp;E) and returns the loop course by course, so the error message can name it.
+Code review <a href="{{ "/code-review/#finding-a6" | relative_url }}">finding A6</a>: CS&nbsp;300 loaded a catalog where two courses required each other. Its only check was that each prerequisite names a real course. The library runs a three-color depth-first search over the whole catalog in O(V&nbsp;+&nbsp;E) and returns the loop course by course, so the error message can name it.
 
 {% include excerpts/two-before.html %}
 

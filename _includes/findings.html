@@ -1,0 +1,73 @@
+{%- comment -%}
+  The 36 code review findings as three tables, written by render_findings.py from findings.json.
+  Programmer: Michael Soto | Date: December 9, 2026
+  Intent: a reader who sees "finding S1" on an enhancement page can read that finding here.
+  Decision: generated from the file the code review itself was built from, so the page and the
+  video cannot disagree; run the script again instead of editing this file.
+{%- endcomment -%}
+<h3 id="pirate-agent-cs-370">Pirate Agent, CS&nbsp;370</h3>
+<p>Twelve findings, two of them bugs in the SNHU starter file. <a href="{{ "/enhancement-one/" | relative_url }}">Enhancement One</a> shows what changed in response.</p>
+<div class="stack-table findings">
+<table role="table">
+<caption>The twelve findings for the pirate agent, in the order the video covers them.</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Area</th><th scope="col" role="columnheader">What the review found</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row" id="finding-s1"><th scope="row" role="rowheader">S1</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">Training depends on global state. <code>qtrain</code> changes the global <code>epsilon</code> and <code>explorer</code>, and <code>train_step</code> always trains the global <code>model</code>, not the one passed in.</td></tr>
+<tr role="row" id="finding-s2"><th scope="row" role="rowheader">S2</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">Magic numbers instead of named settings: 0.9 and 0.05 snap epsilon, 0.999 means a perfect win rate, <code>maze.size * 4</code> caps a game, and 400 and 4000 pick time units.</td></tr>
+<tr role="row" id="finding-s3"><th scope="row" role="rowheader">S3</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">Unused and mixed imports: <code>print_function</code>, <code>sys</code>, <code>json</code>, <code>SGD</code>, <code>RMSprop</code>, <code>Activation</code> and Keras’s <code>Adam</code> are never used, <code>os</code> is imported twice, and the cell mixes <code>tensorflow.keras</code> with standalone <code>keras</code>.</td></tr>
+<tr role="row" id="finding-s4"><th scope="row" role="rowheader">S4</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found"><code>build_model</code> passes <code>input_shape</code> to <code>Dense</code>, which Keras 3 warns against, and compiles an Adam optimizer and loss that training never uses, because <code>train_step</code> builds its own.</td></tr>
+<tr role="row" id="finding-s5"><th scope="row" role="rowheader">S5</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">The SNHU replay memory is a Python list that deletes its first element on every insert once full, so each insert costs O(n). It also imports <code>tensorflow</code> without using it and mixes two-space and four-space indentation.</td></tr>
+<tr role="row" id="finding-s6"><th scope="row" role="rowheader">S6</th><td role="cell" data-label="Area">Documentation</td><td role="cell" data-label="Found">No header with programmer, date, version, intent and decision. Progress goes to <code>print</code>, not logging, and the trained model is never saved, so every result is lost on restart.</td></tr>
+<tr role="row" id="finding-s7"><th scope="row" role="rowheader">S7</th><td role="cell" data-label="Area">Variables</td><td role="cell" data-label="Found"><code>patience = 10</code> is declared and never read, so the design’s early stopping does not exist.</td></tr>
+<tr role="row" id="finding-s8"><th scope="row" role="rowheader">S8</th><td role="cell" data-label="Area">Arithmetic Operations</td><td role="cell" data-label="Found">Floating-point values are compared for equality (<code>== 1.0</code>, <code>== 0.0</code>) to tell walls from free cells. Divisors are safe: <code>hsize</code> is 32 and the exploration share divides only after moves exist.</td></tr>
+<tr role="row" id="finding-s9"><th scope="row" role="rowheader">S9</th><td role="cell" data-label="Area">Loops and Branches</td><td role="cell" data-label="Found">Logic bug in the SNHU environment: an invalid move sets <code>mode</code> instead of <code>nmode</code>, so the state never records <code>invalid</code> and the -0.75 invalid-move penalty can never be paid. The move branches are also split into two separate if/elif chains, and <code>get_reward</code> has no final else.</td></tr>
+<tr role="row" id="finding-s10"><th scope="row" role="rowheader">S10</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">The constructor removes the treasure cell from the free-cell list before checking whether the treasure is blocked, so its own clear error message is unreachable. It raises generic <code>Exception</code>, assumes the treasure is bottom-right, and never checks the maze’s shape or values; the maze itself is hard-coded.</td></tr>
+<tr role="row" id="finding-s11"><th scope="row" role="rowheader">S11</th><td role="cell" data-label="Area">Security</td><td role="cell" data-label="Found">Dependencies are not pinned: NumPy is pinned, Keras is not, and TensorFlow is missing. The notebook installs packages at run time with <code>!pip install</code>.</td></tr>
+<tr role="row" id="finding-s12"><th scope="row" role="rowheader">S12</th><td role="cell" data-label="Area">Testing</td><td role="cell" data-label="Found">No automated tests. Correctness is checked by eye in notebook cells.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="abcu-course-planner-cs-300">ABCU Course Planner, CS&nbsp;300</h3>
+<p>Twelve findings, five of them proven live with small, bad catalog files. <a href="{{ "/enhancement-two/" | relative_url }}">Enhancement Two</a> shows what changed in response.</p>
+<div class="stack-table findings">
+<table role="table">
+<caption>The twelve findings for the ABCU course planner, in the order the video covers them.</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Area</th><th scope="col" role="columnheader">What the review found</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row" id="finding-a1"><th scope="row" role="rowheader">A1</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">The algorithms stop at storage and lookup: a course shows only its direct prerequisites, never the full chain.</td></tr>
+<tr role="row" id="finding-a2"><th scope="row" role="rowheader">A2</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">No course ordering or semester plan. The output even says “Here is a sample schedule” above an alphabetical list.</td></tr>
+<tr role="row" id="finding-a3"><th scope="row" role="rowheader">A3</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">Counting courses copies a pointer to every course into a new vector just to read its size: O(n) time and O(n) memory for an O(1) question.</td></tr>
+<tr role="row" id="finding-a4"><th scope="row" role="rowheader">A4</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">Menu choices are string literals (“1”, “2”, “3”, “9”) and the default file name is hard-coded.</td></tr>
+<tr role="row" id="finding-a5"><th scope="row" role="rowheader">A5</th><td role="cell" data-label="Area">Documentation</td><td role="cell" data-label="Found">Documentation is a strength: a full header and block comments. Two gaps: the header has no version or intent-and-decision line, and it calls loading “O(n log n) expected” when an AVL tree guarantees it in the worst case.</td></tr>
+<tr role="row" id="finding-a6"><th scope="row" role="rowheader">A6</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">No cycle detection. Validation checks only that each prerequisite exists, so a circular chain loads as valid.</td></tr>
+<tr role="row" id="finding-a7"><th scope="row" role="rowheader">A7</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">A duplicate course number is silently dropped, keeping the first entry.</td></tr>
+<tr role="row" id="finding-a8"><th scope="row" role="rowheader">A8</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">Reloading clears the good catalog before the new file is parsed. A failed reload leaves partial data and blocks options 2 and 3.</td></tr>
+<tr role="row" id="finding-a9"><th scope="row" role="rowheader">A9</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">The CSV parser splits on every comma and ignores quotes.</td></tr>
+<tr role="row" id="finding-a10"><th scope="row" role="rowheader">A10</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">Imported data is not validated: the only check is the number of fields, so a line starting with a comma inserts a course with an empty course number.</td></tr>
+<tr role="row" id="finding-a11"><th scope="row" role="rowheader">A11</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">Nodes use raw <code>new</code> and <code>delete</code>. Every allocation is freed today (the destructor and the deleted copy operations are correct), but ownership is manual.</td></tr>
+<tr role="row" id="finding-a12"><th scope="row" role="rowheader">A12</th><td role="cell" data-label="Area">Testing</td><td role="cell" data-label="Found">One 514-line file with no build script and no unit tests; correctness is checked only by manual runs.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="grazioso-salvare-dashboard-cs-340">Grazioso Salvare Dashboard, CS&nbsp;340</h3>
+<p>Twelve findings. The lab password sat in the notebook, and the read method passed any filter to the server, including one that runs JavaScript there. <a href="{{ "/enhancement-three/" | relative_url }}">Enhancement Three</a> shows what changed in response.</p>
+<div class="stack-table findings">
+<table role="table">
+<caption>The twelve findings for the Grazioso Salvare dashboard, in the order the video covers them.</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Finding</th><th scope="col" role="columnheader">Area</th><th scope="col" role="columnheader">What the review found</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row" id="finding-d1"><th scope="row" role="rowheader">D1</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">At startup the dashboard loads all 10,000 records into the browser and pages, sorts and filters them on the client.</td></tr>
+<tr role="row" id="finding-d2"><th scope="row" role="rowheader">D2</th><td role="cell" data-label="Area">Structure</td><td role="cell" data-label="Found">The dashboard depends on the deprecated <code>jupyter_dash</code> package and can run only inside Jupyter.</td></tr>
+<tr role="row" id="finding-d3"><th scope="row" role="rowheader">D3</th><td role="cell" data-label="Area">Documentation</td><td role="cell" data-label="Found">A comment says the breed condition goes to “the indexed breed field”, but no code anywhere creates an index. The filter is also an unanchored, case-insensitive <code>$regex</code>, which cannot use an index efficiently.</td></tr>
+<tr role="row" id="finding-d4"><th scope="row" role="rowheader">D4</th><td role="cell" data-label="Area">Variables</td><td role="cell" data-label="Found">Small cleanups: an unused <code>ObjectId</code> import kept with <code>noqa</code>, <code>class AnimalShelter(object)</code> from Python 2, and <code>'%s' % (db)</code> where <code>db</code> is already a string.</td></tr>
+<tr role="row" id="finding-d5"><th scope="row" role="rowheader">D5</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">Every method catches database errors, prints them and returns <code>False</code>, <code>[]</code> or <code>0</code>.</td></tr>
+<tr role="row" id="finding-d6"><th scope="row" role="rowheader">D6</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">New record numbers are found by reading the highest <code>rec_num</code> and adding one, then inserting in a separate call, with no unique index.</td></tr>
+<tr role="row" id="finding-d7"><th scope="row" role="rowheader">D7</th><td role="cell" data-label="Area">Defensive Programming</td><td role="cell" data-label="Found">No schema validation: <code>create()</code> accepts any dictionary, so a record with a negative age, no breed or text coordinates can be saved.</td></tr>
+<tr role="row" id="finding-d8"><th scope="row" role="rowheader">D8</th><td role="cell" data-label="Area">Security</td><td role="cell" data-label="Found">The database user name and password are hard-coded in the notebook, and the notebook is published in my public portfolio repository.</td></tr>
+<tr role="row" id="finding-d9"><th scope="row" role="rowheader">D9</th><td role="cell" data-label="Area">Security</td><td role="cell" data-label="Found">The connection string is built with <code>%</code> formatting and no URL encoding.</td></tr>
+<tr role="row" id="finding-d10"><th scope="row" role="rowheader">D10</th><td role="cell" data-label="Area">Security</td><td role="cell" data-label="Found"><code>read()</code> passes any filter straight to MongoDB. <code>_require_dict</code> checks only that it is a dictionary, so operators such as <code>$where</code>, which runs JavaScript on the server, get through.</td></tr>
+<tr role="row" id="finding-d11"><th scope="row" role="rowheader">D11</th><td role="cell" data-label="Area">Security</td><td role="cell" data-label="Found">The read-only dashboard connects as <code>aacuser</code>, which has read and write access to the database.</td></tr>
+<tr role="row" id="finding-d12"><th scope="row" role="rowheader">D12</th><td role="cell" data-label="Area">Testing</td><td role="cell" data-label="Found">My test harness runs nine test groups against the real notebook code, but it swaps MongoDB for an in-memory fake loaded from the CSV. It is a custom script, not pytest, and nothing runs it automatically.</td></tr>
+</tbody>
+</table>
+</div>

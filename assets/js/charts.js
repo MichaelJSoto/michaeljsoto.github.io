@@ -13,6 +13,8 @@
 (function () {
   "use strict";
 
+  var SVG = "http://www.w3.org/2000/svg";
+
   // Builds the readout for one chart panel.
   function setUp(panel) {
     var data = JSON.parse(panel.getAttribute("data-chart"));
@@ -39,7 +41,9 @@
     });
     plot.appendChild(tip);
 
-    // Fills the box for point i: the position first, then each series' value and name.
+    // Fills the box for point i: the position first, then each series' marker and value. The
+    // legend (or, for one series, the chart's title) names each marker, so the box stays narrow
+    // enough to sit beside the line in a small panel; the spoken readout says the names.
     function fill(i) {
       tip.textContent = "";
       var head = document.createElement("p");
@@ -48,23 +52,67 @@
       tip.appendChild(head);
       data.series.forEach(function (series) {
         var row = document.createElement("p");
-        var key = document.createElement("span");
+        var key = document.createElementNS(SVG, "svg");
+        var mark = document.createElementNS(SVG, "path");
         var value = document.createElement("strong");
-        var name = document.createElement("span");
         row.className = "chart-tip-row";
-        key.className = "chart-tip-key";
-        key.style.background = series.color;
+        key.setAttribute("class", "chart-tip-key");
+        key.setAttribute("viewBox", "-6 -6 12 12");
+        key.setAttribute("aria-hidden", "true");
+        mark.setAttribute("d", series.mark);
+        mark.setAttribute("fill", series.color);
+        key.appendChild(mark);
         value.textContent = series.values[i];
-        name.textContent = " " + series.name;
         row.appendChild(key);
         row.appendChild(value);
-        row.appendChild(name);
         tip.appendChild(row);
       });
     }
 
-    // Shows point i: the line and dots at its position and the box beside it, on whichever side
-    // has room.
+    // How many data points a box would hide, given in plot pixels. The dots at the point being
+    // read count ten times over, so the box never sits on what it describes.
+    function covered(left, top, width, height, i) {
+      var plotWidth = plot.clientWidth;
+      var pad = 6; // a marker's radius and its ring
+      var count = 0;
+      data.series.forEach(function (series) {
+        series.y.forEach(function (y, j) {
+          var px = data.x[j] / 100 * plotWidth;
+          if (px > left - pad && px < left + width + pad && y > top - pad && y < top + height + pad) {
+            count += j === i ? 10 : 1;
+          }
+        });
+      });
+      return count;
+    }
+
+    // Places the box for point i inside the plot, never over the axis labels: beside the line on
+    // either side, at the top, the bottom or the middle, wherever it hides the fewest points.
+    // Ties go to the side with more room, then to the top, then the bottom.
+    function place(i) {
+      var plotWidth = plot.clientWidth;
+      var plotHeight = plot.clientHeight;
+      var width = tip.offsetWidth;
+      var height = tip.offsetHeight;
+      var px = data.x[i] / 100 * plotWidth;
+      var gap = 10;
+      var sides = data.x[i] > 55 ? [px - gap - width, px + gap] : [px + gap, px - gap - width];
+      var best = null;
+      sides.forEach(function (side) {
+        var left = Math.max(0, Math.min(plotWidth - width, side));
+        var low = Math.max(0, plotHeight - height);
+        [0, low, Math.round(low / 2)].forEach(function (top) {
+          var cost = covered(left, top, width, height, i);
+          if (best === null || cost < best.cost) {
+            best = { left: left, top: top, cost: cost };
+          }
+        });
+      });
+      tip.style.left = best.left + "px";
+      tip.style.top = best.top + "px";
+    }
+
+    // Shows point i: the line and dots at its position and the box where it hides the least.
     function show(i, announce) {
       index = i;
       var x = data.x[i];
@@ -77,14 +125,7 @@
         dot.hidden = false;
       });
       tip.hidden = false;
-      if (x > 55) {
-        tip.style.left = "auto";
-        tip.style.right = (100 - x) + "%";
-      } else {
-        tip.style.right = "auto";
-        tip.style.left = x + "%";
-      }
-      tip.classList.toggle("chart-tip-left", x > 55);
+      place(i);
       if (announce && live) {
         live.textContent = data.label[i] + ": " + data.series.map(function (s) {
           return s.name + " " + s.values[i];

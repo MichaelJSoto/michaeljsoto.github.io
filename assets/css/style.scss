@@ -1,84 +1,660 @@
 ---
 ---
 
-// Styles added on top of the Minimal theme for the ePortfolio.
-// Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 8, 2026
-// Intent: keep the stock theme, and fix what it lacks for keyboard users and narrow screens.
-// Decision: the two dashes above are empty front matter, which tells Jekyll to compile this
-// file to style.css; the theme's own styles come first so every rule below overrides them.
+// The whole stylesheet for the ePortfolio.
+// Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 9, 2026
+// Intent: a calm page built for reading and checking: a side rail with the page list, one
+// reading column, and the evidence (tables, code, charts) set apart so it is easy to compare.
+// Decision: my own styles replace the Minimal theme, keeping what worked there (a white page,
+// a side rail, a blue for links) and adding what it lacked: larger tap targets, a marked current
+// page, tables that stack on a phone, and colored code. The two dashes above are empty front
+// matter, which tells Jekyll to compile this file to style.css.
 
-@import "jekyll-theme-minimal";
-
-// The skip link sits off screen until a keyboard user tabs to it, then appears at the top left.
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
+// Source Sans 3 (SIL Open Font License, see assets/fonts/OFL.txt), served from this site so no
+// outside font service sees the visit. Each file is a variable font that holds every weight.
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
 }
 
-.skip-link:focus {
-  left: 16px;
-  top: 16px;
-  z-index: 10;
-  padding: 8px 16px;
-  background: #fff;
-  border: 1px solid #267cb9;
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-italic-latin.woff2") format("woff2");
 }
 
-// A visible ring around any link reached by keyboard.
-a:focus-visible {
-  outline: 2px solid #267cb9;
-  outline-offset: 2px;
+// Colors and measures in one place. Every text color passes WCAG AA (4.5:1) on the ground it
+// sits on: ink 16.1:1, secondary text 7.4:1, link blue 6.8:1.
+:root {
+  --ground: #fcfdfe;
+  --rail: #f3f5f8;
+  --ink: #17202d;
+  --ink-2: #4a5567;
+  --rule: #d8dee6;
+  --rule-strong: #b9c2ce;
+  --accent: #1b5c9a;
+  --accent-ink: #154a7d;
+  --accent-soft: #e5eef7;
+  --hover: #e7ebf0;
+  --code-ground: #f3f5f8;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo, monospace;
+  --measure: 36em; // about 70 characters a line, a comfortable reading length
+  --wide: 52em; // tables, code and charts may run wider than the text
 }
 
-// Links inside running text need more than color to stand out (WCAG 1.4.1).
-section p a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-// A visible break before each top-level section, so the self-assessment
-// clearly ends before Code Review; subheadings sit closer to their own text.
-section > h2:not(:first-child) {
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid #e5e5e5;
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
 }
 
-// Subheadings get a little space above them, but no dividing line.
-section > h3 {
-  margin-top: 30px;
-}
-
-// Below 960px the theme lets the column run the full width; keep lines readable.
-@media screen and (max-width: 960px) {
-  section {
-    max-width: 36em;
+// Smooth scrolling for the on-page links, only for readers who have not asked for less motion.
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-// The section links in the sidebar, as a plain list without bullets.
-header nav ul {
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+
+// Selected text uses the site's blue instead of the browser's default.
+::selection {
+  background: #c9ddf1;
+  color: var(--ink);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Page frame: the rail beside the reading column on a wide screen, above it on a narrow one.
+// ---------------------------------------------------------------------------------------------
+
+.rail {
+  background: var(--rail);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.25rem clamp(1.25rem, 5vw, 2rem) 1.25rem;
+}
+
+.column {
+  min-width: 0;
+  padding: 2.25rem clamp(1.25rem, 5vw, 4.5rem) 2rem;
+}
+
+// From 1024 pixels up the rail stays in view while the page scrolls.
+@media (min-width: 64rem) {
+  .site {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2.5rem 1.5rem 2rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .column {
+    padding-top: 3.5rem;
+  }
+}
+
+// Text stays at a reading width; evidence blocks may be wider.
+main > *,
+.site-footer > * {
+  max-width: var(--measure);
+}
+
+main > .ledger-wrap,
+main > .excerpt,
+main > .figure,
+main > .video,
+main > .stack-table {
+  max-width: var(--wide);
+}
+
+// The skip link lands focus on main; the ring would only outline the whole page.
+main:focus {
+  outline: none;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The rail: my name, what the site is, and the page list.
+// ---------------------------------------------------------------------------------------------
+
+.site-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.site-name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-tagline,
+.site-focus {
+  margin: 0.375rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.site-focus {
+  margin: 0.25rem 0 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pages {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 0 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
 }
 
-header nav li {
-  margin: 0 0 6px;
+.pages li {
+  margin: 0;
 }
 
-// Each code review video keeps a 16:9 frame with a light border while it loads.
+// Each page link is a full block at least 44 pixels tall, an easy target for a finger.
+.pages a {
+  display: block;
+  min-height: 2.75rem;
+  height: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--ground);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.pages a:hover {
+  background: var(--hover);
+}
+
+// The open page is tinted, and screen readers hear "current page" from aria-current.
+.pages a[aria-current="page"] {
+  background: var(--accent-soft);
+  border-color: #bcd2e8;
+  color: var(--accent-ink);
+}
+
+.page-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+// The course category under each project name shows only where there is room for it.
+.page-detail {
+  display: none;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.pages a[aria-current="page"] .page-detail {
+  color: var(--accent-ink);
+}
+
+@media (min-width: 64rem) {
+  .site-tagline {
+    margin-top: 0.5rem;
+  }
+
+  .site-focus {
+    margin-bottom: 1.75rem;
+  }
+
+  .pages {
+    grid-template-columns: 1fr;
+    gap: 0.125rem;
+  }
+
+  .pages a {
+    margin: 0 -0.75rem;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .page-detail {
+    display: block;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Text: headings, paragraphs, lists and links.
+// ---------------------------------------------------------------------------------------------
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: unquote("clamp(2rem, 1.55rem + 1.4vw, 2.625rem)"); // unquote: the old Sass in Pages would try to add rem and vw
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 3rem 0 0.875rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+h3 {
+  margin: 2.25rem 0 0.625rem;
+  font-size: 1.1875rem;
+  font-weight: 650;
+}
+
+// A major part of a page (such as The Work on the home page) starts with a rule.
+h2.part {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+ul,
+ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.25em;
+}
+
+li {
+  margin: 0.35em 0;
+}
+
+strong {
+  font-weight: 650;
+}
+
+// The opening paragraph of a page is a little larger.
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+// Links are underlined everywhere in the text, so color is never the only cue (WCAG 1.4.1).
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(27, 92, 154, 0.55);
+}
+
+a:hover {
+  color: var(--accent-ink);
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
+// A visible ring around anything reached by keyboard.
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// The skip link sits above the top of the window until a keyboard user tabs to it.
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--ground);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+// Inline code, such as a function or file name in a sentence.
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.3em;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--code-ground);
+}
+
+// The jump links under a page's opening paragraph.
+.on-page {
+  margin: 1.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.on-page ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.on-page li {
+  margin: 0;
+}
+
+.on-page .label {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+// A short line under a table, chart or excerpt that says where its numbers come from.
+.source {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Evidence: before and after tables, code excerpts and charts.
+// ---------------------------------------------------------------------------------------------
+
+.ledger-wrap {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.ledger,
+.stack-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ledger caption,
+.stack-table caption {
+  caption-side: bottom;
+  padding-top: 0.75rem;
+  text-align: left;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.ledger th,
+.ledger td,
+.stack-table th,
+.stack-table td {
+  padding: 0.7rem 1.25rem 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ledger thead th,
+.stack-table thead th {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.ledger tbody th,
+.stack-table tbody th {
+  width: 24%;
+  font-weight: 600;
+}
+
+.ledger .before {
+  width: 32%;
+  color: var(--ink-2);
+}
+
+.ledger thead .after {
+  color: var(--accent-ink);
+}
+
+// On a phone each row becomes a short block: the measure, then "before" and "after" lines.
+// The roles in the HTML keep the table meaning for screen readers when the display changes.
+@media (max-width: 40rem) {
+  .ledger,
+  .ledger tbody,
+  .ledger tr,
+  .ledger th,
+  .ledger td,
+  .stack-table table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table th,
+  .stack-table td {
+    display: block;
+    width: auto;
+  }
+
+  .ledger thead,
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .ledger tr,
+  .stack-table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ledger tbody tr:first-child,
+  .stack-table tbody tr:first-child {
+    border-top: 2px solid var(--ink);
+  }
+
+  .ledger th,
+  .ledger td,
+  .stack-table th,
+  .stack-table td {
+    padding: 0.125rem 0;
+    border: 0;
+  }
+
+  .ledger .before,
+  .ledger tbody th,
+  .stack-table tbody th {
+    width: auto;
+  }
+
+  .ledger td::before,
+  .stack-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  // A caption keeps its place under the rows once the table is no longer laid out as one.
+  .ledger,
+  .stack-table table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ledger caption,
+  .stack-table caption {
+    display: block;
+    order: 1;
+  }
+}
+
+// A code excerpt: a caption naming the file and lines, then the code itself.
+.excerpt {
+  margin: 1.5rem 0;
+}
+
+.excerpt figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem 0.625rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+// The file path in the caption is already a link, so it drops the inline-code box.
+.excerpt figcaption code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.excerpt-label {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #e9edf2;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.excerpt-label.after {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.highlight {
+  margin: 0;
+}
+
+// The excerpt's wrapper does the sideways scrolling, so a keyboard can reach it; the code
+// inside sizes to its longest line so the padding still shows at the end of a scroll.
+.excerpt-code {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--code-ground);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.excerpt-code pre {
+  width: max-content;
+  min-width: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--code-ground);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+// Rouge's token classes, in a quiet palette; each color passes 4.5:1 on the code background.
+.highlight {
+  .c, .c1, .cm, .ch, .cs, .sd { color: #5a6878; }            // comments and docstrings
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: #8b2f6b; }  // keywords
+  .s, .s1, .s2, .sa, .sb, .sc, .se, .sh, .si, .sx, .dl { color: #8a4b0f; } // strings
+  .m, .mf, .mh, .mi, .mo, .il { color: #0b5c7a; }            // numbers
+  .nf, .fm, .nc, .nn { color: #1b4f8a; font-weight: 600; }   // names being defined
+  .nb, .bp { color: #6a3d9a; }                               // built-ins
+  .cp, .cpf, .nd { color: #6b4f1d; }                         // preprocessor and decorators
+  .err { color: inherit; background: none; }
+}
+
+// A chart or screenshot with its caption. Images never stretch past their own size.
+.figure {
+  margin: 2rem 0;
+}
+
+.figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.figure figcaption {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+// The code review video keeps a 16:9 frame with a light border while it loads.
 .video {
   aspect-ratio: 16 / 9;
-  margin: 0 0 12px;
-  border: 1px solid #e5e5e5;
-  border-radius: 5px;
+  margin: 1.5rem 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
   overflow: hidden;
-  background: #f8f8f8;
+  background: var(--code-ground);
 }
 
-// The embedded player fills its frame exactly.
 .video iframe {
   display: block;
   width: 100%;
@@ -86,9 +662,100 @@ header nav li {
   border: 0;
 }
 
-// A printed page cannot play a video, so the frames are left out.
+// ---------------------------------------------------------------------------------------------
+// The home page's list of the work, the narratives and the footer.
+// ---------------------------------------------------------------------------------------------
+
+.work {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work > li {
+  margin: 0;
+  padding: 1.25rem 0 1.125rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work h3 {
+  margin: 0 0 0.25rem;
+}
+
+.work .meta {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.work p:last-child {
+  margin-bottom: 0;
+}
+
+// A line above the narrative with its date and the Word download.
+.narrative-meta {
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+// APA references: each entry's later lines indent half an inch, like the Word copy.
+.references p {
+  padding-left: 2em;
+  text-indent: -2em;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.site-footer h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.contact {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.contact li {
+  margin: 0;
+}
+
+.colophon {
+  margin: 0;
+}
+
+// A printed page cannot use the rail, the jump links or a video, so they are left out.
 @media print {
-  .video {
+  .rail,
+  .on-page,
+  .video,
+  .skip-link {
     display: none;
+  }
+
+  .site {
+    display: block;
+  }
+}
+
+// Readers who ask for less motion get no transitions at all.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

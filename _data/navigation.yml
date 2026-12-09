@@ -1,0 +1,22 @@
+# The pages in the site's navigation list, in reading order.
+# Programmer: Michael Soto | Date: December 9, 2026
+# Intent: one list that the layout turns into the navigation on every page.
+# Decision: each enhancement is listed by its project's name, with its course category beneath,
+# so a reader can find a project without knowing which enhancement number it was.
+
+- title: Self-Assessment
+  url: /
+- title: Code Review
+  url: /code-review/
+- title: Pirate Agent
+  detail: Software Design and Engineering
+  url: /enhancement-one/
+- title: ABCU Course Planner
+  detail: Algorithms and Data Structures
+  url: /enhancement-two/
+- title: Grazioso Salvare Dashboard
+  detail: Databases
+  url: /enhancement-three/
+- title: Files
+  detail: Every submitted item
+  url: /files/

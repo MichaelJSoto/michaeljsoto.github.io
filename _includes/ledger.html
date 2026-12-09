@@ -1,0 +1,22 @@
+{%- comment -%}
+  One before and after table, drawn from _data/ledgers.yml; a page includes it with id set to
+  that table's key, such as enhancement_one.
+  Programmer: Michael Soto | Date: December 9, 2026
+  Intent: show the original and the enhanced value of each measure side by side.
+  Decision: a real table with row and column headers, so a screen reader announces both for
+  every cell. The roles repeat the table's meaning because the stylesheet turns each row into a
+  block on a phone, and some browsers drop table meaning when that happens. data-label gives
+  each cell its column name in that phone view.
+{%- endcomment -%}
+{%- assign ledger = site.data.ledgers[include.id] -%}
+<div class="ledger-wrap">
+<table class="ledger" role="table">
+<caption>{{ ledger.caption }}</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Measure</th><th scope="col" role="columnheader" class="before">{{ ledger.before }}</th><th scope="col" role="columnheader" class="after">{{ ledger.after }}</th></tr></thead>
+<tbody role="rowgroup">
+{%- for row in ledger.rows %}
+<tr role="row"><th scope="row" role="rowheader">{{ row.measure }}</th><td role="cell" class="before" data-label="{{ ledger.before }}">{{ row.before }}</td><td role="cell" class="after" data-label="{{ ledger.after }}">{{ row.after }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>

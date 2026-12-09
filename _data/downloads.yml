@@ -1,0 +1,30 @@
+# The files the site offers for download, with their sizes.
+# Programmer: Michael Soto | Date: December 9, 2026
+# Intent: the Files page and each enhancement page read their links and sizes here.
+# Decision: written by a script that copies the files, so a value on the page always matches
+# the file it describes. Run the script again instead of editing this file.
+
+self_assessment:
+  file: /downloads/MichaelSoto_CS499_Professional_Self-Assessment.docx
+  size: 18 KB
+enhancement_one:
+  narrative:
+    file: /downloads/MichaelSoto_CS499_Enhancement_One_Narrative.docx
+    size: 24 KB
+  code:
+    file: /downloads/MichaelSoto_CS499_Final_Enhancement_One.zip
+    size: 384 KB
+enhancement_two:
+  narrative:
+    file: /downloads/MichaelSoto_CS499_Enhancement_Two_Narrative.docx
+    size: 23 KB
+  code:
+    file: /downloads/MichaelSoto_CS499_Final_Enhancement_Two.zip
+    size: 713 KB
+enhancement_three:
+  narrative:
+    file: /downloads/MichaelSoto_CS499_Enhancement_Three_Narrative.docx
+    size: 25 KB
+  code:
+    file: /downloads/MichaelSoto_CS499_Final_Enhancement_Three.zip
+    size: 4.3 MB

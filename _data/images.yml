@@ -1,0 +1,26 @@
+# The charts and screenshots on the enhancement pages, and where each came from.
+# Programmer: Michael Soto | Date: December 9, 2026
+# Intent: the img tags read their pixel size here, and the source records each image's origin.
+# Decision: written by a script that copies the files, so a value on the page always matches
+# the file it describes. Run the script again instead of editing this file.
+
+pirate_training_curve:
+  src: /assets/images/pirate-training-curve.png
+  width: 908
+  height: 514
+  source: https://github.com/MichaelJSoto/pirate-agent/blob/ced653c85bc781df567ecedd88494788e54456c9/docs/images/training-curve-light.png
+planner_benchmark_structures:
+  src: /assets/images/planner-benchmark-structures.png
+  width: 1600
+  height: 1152
+  source: https://github.com/MichaelJSoto/abcu-course-planner/blob/5c26682f2e4fd49af1df8d9e087cf932f5cfb8b0/docs/images/benchmark-structures-light.png
+dashboard_cs340_water_rescue:
+  src: /assets/images/dashboard-cs340-water-rescue.png
+  width: 1541
+  height: 1494
+  source: https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/8fab42bae9a850f96d9cf9d2b50fac7246d71dbc/original/screenshots/02-water-rescue.png
+dashboard_enhanced_water_rescue:
+  src: /assets/images/dashboard-enhanced-water-rescue.png
+  width: 2880
+  height: 1631
+  source: https://github.com/MichaelJSoto/grazioso-salvare-dashboard/blob/8fab42bae9a850f96d9cf9d2b50fac7246d71dbc/docs/screenshots/dashboard-water-rescue.png

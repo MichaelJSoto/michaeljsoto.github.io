@@ -1,18 +1,33 @@
-# Site settings for Jekyll, which GitHub Pages uses to build the ePortfolio from index.md.
-# Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 8, 2026
-# Intent: one place for the site's name, description, theme and language.
-# Decision: the stock Minimal theme, with its layout and stylesheet overridden in this repository
-# where accessibility needed it, so the site builds on GitHub Pages with no plugins.
+# Site settings for Jekyll, which GitHub Pages uses to build the ePortfolio from this repository.
+# Programmer: Michael Soto | Date: October 27, 2026 | Updated: December 9, 2026
+# Intent: one place for the site's name, description, language and the files left unpublished.
+# Decision: the site uses its own layout and stylesheet instead of a theme, so it can have one
+# page per enhancement and a navigation list that names each project. It still builds on GitHub
+# Pages with no plugins beyond the ones Pages runs by default.
 
 # The name and description appear in the page header and the search-result snippet.
 title: Michael Soto
 description: Computer Science ePortfolio, Southern New Hampshire University. Focused on secure AI software engineering.
-# A theme GitHub Pages supports without extra setup.
-theme: jekyll-theme-minimal
 # The page language, read by screen readers and used in the html lang attribute.
 lang: en-US
+# The site's address. A user site lives at the root, so the base path is empty; setting both
+# here keeps the canonical links right even when a build cannot ask GitHub for them.
+url: https://michaeljsoto.github.io
+baseurl: ""
+# Kramdown with GitHub-style Markdown, and Rouge to color the code excerpts.
+markdown: kramdown
+kramdown:
+  input: GFM
+highlighter: rouge
 
-# Files kept in the repository but not published: the README, and the artifact zips.
+# Every page uses the one layout unless its front matter says otherwise.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# Files kept in the repository but not published: the README, and the artifact zips folder.
 exclude:
   - README.md
   - artifacts/

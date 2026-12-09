@@ -1,0 +1,14 @@
+{%- comment -%}
+  One chart or screenshot with its caption. A page passes id (a key in _data/images.yml), alt
+  (what the image shows, for readers who cannot see it) and caption (what to notice in it).
+  Programmer: Michael Soto | Date: December 9, 2026
+  Intent: every image on the site has alt text, a caption and a fixed size, so nothing shifts
+  while it loads.
+  Decision: width and height come from _data/images.yml, which the copy script reads from the
+  image file itself; lazy loading waits to fetch images until a reader scrolls near them.
+{%- endcomment -%}
+{%- assign image = site.data.images[include.id] -%}
+<figure class="figure">
+<img src="{{ image.src | relative_url }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ include.alt }}" loading="lazy" decoding="async">
+<figcaption>{{ include.caption }}</figcaption>
+</figure>
